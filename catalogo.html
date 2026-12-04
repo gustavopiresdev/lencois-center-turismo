@@ -2,6 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
+<meta name="color-scheme" content="only light">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Catálogo | Lençóis Center Turismo</title>
 <meta name="description" content="Catálogo da Lençóis Center Turismo: passeios nos Lençóis Maranhenses, quartos e transfer. Monte seu pedido e envie pelo WhatsApp.">
@@ -139,6 +140,7 @@ button{font:inherit;cursor:pointer}
 .toast{position:fixed;left:50%;bottom:120px;transform:translate(-50%,20px);z-index:80;background:var(--ink);color:#fff;padding:11px 18px;border-radius:14px;font-size:.9rem;opacity:0;pointer-events:none;transition:.3s;max-width:90vw;text-align:center}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.item{opacity:1;transform:none}}
+:root{color-scheme:only light}
 </style>
 </head>
 <body>
@@ -256,7 +258,7 @@ function render(){
       const unit=p?(p.por==='pessoa'?t('person'):p.por==='noite'?t('night'):''):'';
       const price=p?`<span class="price">${it.de?`<s>${brl(it.de)}</s>`:''}${brl(p.v)}<small>${unit}</small></span>`:`<span class="price ask">${t('ask')}</span>`;
       return `<article class="item${on?' sel':''}" data-id="${it.id}">
-        <div class="ph ${c}">${it.tag?`<span class="tag">${esc(it.tag[lang])}</span>`:''}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true">${ICON[c]}</svg><img src="fotos/${it.foto}" alt="" loading="lazy" onerror="this.remove()"></div>
+        <div class="ph ${c}">${it.tag?`<span class="tag">${esc(it.tag[lang])}</span>`:''}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true">${ICON[c]}</svg><img src="fotos/${it.foto.replace(/\.jpg$/,'-720.webp')}" alt="" loading="lazy" onerror="this.remove()"></div>
         <div class="info"><h3>${nm}</h3><p>${esc(it.desc[lang])}</p><div class="row">${price}
         <button class="add" aria-pressed="${on}" aria-label="${on?t('rm',nm):t('add',nm)}">${PLUS}</button></div></div></article>`}).join('')+`</section>`;
   }).join('');
