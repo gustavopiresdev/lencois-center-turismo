@@ -1,0 +1,32 @@
+COLOQUE AS FOTOS NESTA PASTA, COM ESTES NOMES (JPG, de preferência até 300 KB cada):
+
+Quartos
+  quarto-casal.jpg
+  quarto-familia.jpg
+  quarto-triplo.jpg
+
+Passeios
+  atins-quadriciclo.jpg
+  atins.jpg
+  lagoa-azul.jpg
+  lagoa-bonita.jpg
+  rio-preguicas.jpg
+  passeio-personalizado.jpg
+
+Transfer
+  carro-transfer.jpg
+
+Seção "Sua viagem, passo a passo" (fotos verticais ou quadradas ficam melhores)
+  experiencia-transfer.jpg
+  experiencia-pousada.jpg
+  experiencia-passeios.jpg
+
+Galeria "Quem vem, volta"
+  galeria-1.jpg  (essa aparece grande)
+  galeria-2.jpg
+  galeria-3.jpg
+  galeria-4.jpg
+  galeria-5.jpg
+
+Dica: reduza as fotos em squoosh.app (formato JPG, qualidade 75, largura 1600 px).
+Foto que não estiver aqui não quebra nada: o espaço fica com a arte colorida.

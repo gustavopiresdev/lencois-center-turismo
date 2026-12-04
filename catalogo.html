@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Catálogo | Lençóis Center Turismo</title>
+<meta name="description" content="Catálogo da Lençóis Center Turismo: passeios nos Lençóis Maranhenses, quartos e transfer. Monte seu pedido e envie pelo WhatsApp.">
+<meta name="theme-color" content="#0e3557">
+<meta property="og:title" content="Catálogo · Lençóis Center Turismo">
+<meta property="og:description" content="Passeios, quartos e transfer. Monte seu pedido e envie pelo WhatsApp.">
+<meta property="og:image" content="https://pousadacenter.com.br/assets/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://pousadacenter.com.br/catalogo">
+<link rel="icon" href="assets/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preload" href="assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Fraunces';src:url(assets/fonts/fraunces.woff2) format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:'DM Sans';src:url(assets/fonts/dmsans-400.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'DM Sans';src:url(assets/fonts/dmsans-700.woff2) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'Caveat';src:url(assets/fonts/caveat-700.woff2) format('woff2');font-weight:700;font-display:swap}
+:root{--navy:#0e3557;--navy-2:#0a2741;--ocean:#1f6f99;--lagoon:#3fb5c9;--sun:#f39a2b;--sun-ink:#b4500f;--palm:#2f7d4c;--sand:#f6ead3;--cream:#fffaf1;--ink:#13202d;--muted:#5d6b78;--line:rgba(14,53,87,.12);--ease:cubic-bezier(.2,.8,.2,1)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-tap-highlight-color:transparent}
+body{font-family:'DM Sans',system-ui,sans-serif;background:var(--cream);color:var(--ink);line-height:1.5;padding-bottom:calc(110px + env(safe-area-inset-bottom))}
+body.lock{overflow:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px;border-radius:8px}
+.wrap{width:min(760px,92%);margin:0 auto}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* header */
+.top{position:relative;color:#fff;padding:22px 0 64px;overflow:hidden;background:linear-gradient(180deg,#0b2a47,#1d4f7c 45%,#e88a4a 85%,#f7c27a)}
+.top::after{content:'';position:absolute;left:-5%;right:-5%;bottom:-40px;height:90px;background:var(--cream);border-radius:50% 50% 0 0/100% 100% 0 0}
+.top .sun{position:absolute;right:-60px;top:40px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,#ffe7a8,#ffc56b 45%,rgba(255,170,80,0) 70%);animation:rise 1.6s var(--ease) both}
+@keyframes rise{from{transform:translateY(80px);opacity:0}}
+.bar1{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700}
+.brand img{width:44px;height:44px;border-radius:12px;background:#fff;object-fit:cover}
+.brand small{display:block;font-weight:400;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;opacity:.8}
+.tools{display:flex;gap:8px;align-items:center}
+.lang{display:flex;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:3px}
+.lang button{background:none;border:0;color:#fff;font-size:.72rem;font-weight:700;padding:6px 9px;border-radius:999px;letter-spacing:.04em}
+.lang button[aria-pressed="true"]{background:#fff;color:var(--navy)}
+.icon-btn{width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:#fff;display:grid;place-items:center}
+.icon-btn svg{width:18px;height:18px}
+.hello{position:relative;z-index:2;margin-top:34px}
+.hello .k{font-family:'Caveat',cursive;font-size:1.5rem;color:#ffd27a}
+.hello h1{font-family:'Fraunces',serif;font-size:clamp(2.2rem,8vw,3.4rem);line-height:1.02;letter-spacing:-.02em}
+.hello p{opacity:.92;margin-top:8px;max-width:440px}
+.hello>*{animation:up .9s var(--ease) both}
+.hello>*:nth-child(2){animation-delay:.08s}.hello>*:nth-child(3){animation-delay:.16s}
+@keyframes up{from{opacity:0;transform:translateY(24px)}}
+
+/* tabs */
+.tabs{position:sticky;top:0;z-index:20;background:rgba(255,250,241,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.tabs .wrap{display:flex;gap:6px;padding:10px 0;position:relative;overflow-x:auto;scrollbar-width:none}
+.tabs .wrap::-webkit-scrollbar{display:none}
+.tab{position:relative;z-index:1;border:0;background:none;padding:10px 16px;border-radius:999px;font-weight:700;color:var(--navy);white-space:nowrap;transition:color .3s}
+.tab[aria-current="true"]{color:#fff}
+.ind{position:absolute;top:10px;height:calc(100% - 20px);background:var(--navy);border-radius:999px;transition:transform .45s var(--ease),width .45s var(--ease);z-index:0}
+
+/* list */
+.cat{padding:28px 0 6px;scroll-margin-top:70px}
+.cat h2{font-family:'Fraunces',serif;font-size:1.7rem;color:var(--navy);margin-bottom:14px;display:flex;align-items:baseline;gap:10px}
+.cat h2 small{font-family:'DM Sans';font-size:.85rem;color:var(--muted);font-weight:400}
+.item{display:grid;grid-template-columns:104px 1fr;gap:14px;background:#fff;border:1px solid var(--line);border-radius:22px;padding:10px;margin-bottom:12px;position:relative;transition:transform .3s var(--ease),box-shadow .3s,border-color .3s;opacity:0;transform:translateY(24px)}
+.item.in{opacity:1;transform:none;transition:opacity .7s var(--ease),transform .7s var(--ease),box-shadow .3s,border-color .3s}
+.item.sel{border-color:var(--navy);box-shadow:0 14px 30px -18px rgba(14,53,87,.55)}
+.ph{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:1;background:linear-gradient(135deg,var(--lagoon),var(--ocean) 60%,var(--navy));display:grid;place-items:center;color:rgba(255,255,255,.85)}
+.ph.quartos{background:linear-gradient(135deg,#f7d9a3,#eab66f 55%,#d98a45)}
+.ph.transfer{background:linear-gradient(135deg,#7fc8a0,#2f7d4c 70%,#1d5a37)}
+.ph svg{width:36px;height:36px}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tag{position:absolute;left:6px;top:6px;z-index:2;background:#c0262d;color:#fff;font-size:.62rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding:3px 7px;border-radius:999px}
+.info{display:flex;flex-direction:column;min-width:0;padding:2px 2px 2px 0}
+.info h3{font-size:1.02rem;color:var(--navy);line-height:1.25}
+.info p{font-size:.85rem;color:var(--muted);margin:3px 0 8px}
+.row{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.price{font-family:'Fraunces',serif;font-weight:700;color:var(--navy);font-size:1.15rem}
+.price small{font-family:'DM Sans';font-weight:400;font-size:.72rem;color:var(--muted)}
+.price s{display:block;font-family:'DM Sans';font-weight:400;font-size:.75rem;color:var(--muted)}
+.price.ask{font-family:'DM Sans';font-size:.85rem;color:var(--sun-ink)}
+.add{width:44px;height:44px;border-radius:50%;border:0;background:var(--sun);color:var(--navy);display:grid;place-items:center;flex:none;transition:transform .25s var(--ease),background .25s}
+.add:active{transform:scale(.88)}
+.add svg{width:20px;height:20px;transition:transform .35s var(--ease)}
+.add[aria-pressed="true"]{background:var(--navy);color:#fff}
+.add[aria-pressed="true"] svg{transform:rotate(45deg)}
+
+/* order bar */
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:12px 4% calc(12px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(255,250,241,0),var(--cream) 30%)}
+.dock-in{width:min(760px,100%);margin:0 auto;display:flex;align-items:center;gap:12px;background:var(--navy);color:#fff;border-radius:22px;padding:10px 10px 10px 18px;box-shadow:0 20px 40px -16px rgba(14,53,87,.7);transform:translateY(130%);transition:transform .5s var(--ease)}
+.dock.show .dock-in{transform:none}
+.dock .cnt{width:34px;height:34px;border-radius:50%;background:var(--sun);color:var(--navy);display:grid;place-items:center;font-weight:700;flex:none}
+.dock .cnt.pop{animation:pop .45s var(--ease)}
+@keyframes pop{40%{transform:scale(1.35)}}
+.dock .txt{flex:1;min-width:0;font-size:.85rem;line-height:1.3}
+.dock .txt b{display:block;font-size:1rem}
+.dock .go{border:0;background:#25D366;color:#073b1d;font-weight:700;padding:13px 18px;border-radius:16px;white-space:nowrap}
+.fly{position:fixed;z-index:60;width:16px;height:16px;border-radius:50%;background:var(--sun);pointer-events:none;box-shadow:0 0 0 4px rgba(243,154,43,.3)}
+
+/* sheet */
+.sheet{border:0;padding:0;margin:auto auto 0;width:min(760px,100%);max-width:100%;max-height:92vh;border-radius:28px 28px 0 0;background:var(--cream);color:var(--ink)}
+.sheet[open]{animation:sheet .5s var(--ease)}
+@keyframes sheet{from{transform:translateY(100%)}}
+.sheet::backdrop{background:rgba(10,39,65,.55);backdrop-filter:blur(3px)}
+.sh{padding:10px 22px 26px}
+.grab{width:44px;height:5px;border-radius:5px;background:rgba(14,53,87,.2);margin:4px auto 14px}
+.sh h2{font-family:'Fraunces',serif;color:var(--navy);font-size:1.6rem;display:flex;justify-content:space-between;align-items:center}
+.x{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--navy);font-size:1.3rem}
+.lines{list-style:none;margin:14px 0;display:grid;gap:8px}
+.lines li{display:flex;justify-content:space-between;gap:10px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:.92rem}
+.lines li span:last-child{font-weight:700;color:var(--navy);white-space:nowrap}
+.lines button{border:0;background:none;color:var(--muted);margin-left:8px;font-size:1.1rem;line-height:1}
+.fld{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.fld label{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--navy)}
+.fld input{font:inherit;padding:13px 15px;border-radius:14px;border:1.5px solid var(--line);background:#fff}
+.fld input:focus{outline:none;border-color:var(--sun)}
+.fld.bad input{border-color:#d92d20;background:#fff5f4}
+.err{display:none;color:#b42318;font-size:.8rem}.fld.bad .err{display:block}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.step{display:flex;align-items:center;justify-content:space-between;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:6px}
+.step button{width:40px;height:40px;border-radius:10px;border:0;background:var(--sand);color:var(--navy);font-size:1.3rem;font-weight:700}
+.step output{font-weight:700;font-size:1.1rem;color:var(--navy)}
+.total{display:flex;justify-content:space-between;align-items:baseline;margin:6px 0 4px}
+.total span{font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--navy)}
+.total strong{font-family:'Fraunces',serif;font-size:1.8rem;color:var(--navy)}
+.note{font-size:.8rem;color:var(--muted);margin-bottom:14px}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:.85rem;color:var(--muted);margin-bottom:6px}
+.consent input{width:18px;height:18px;margin-top:3px;accent-color:var(--navy);flex:none}
+.consent a{color:var(--ocean);text-decoration:underline}
+.cerr{display:none;color:#b42318;font-size:.8rem;margin-bottom:10px}.cerr.show{display:block}
+.send{width:100%;border:0;background:#25D366;color:#073b1d;font-weight:700;font-size:1.05rem;padding:16px;border-radius:18px;display:flex;align-items:center;justify-content:center;gap:10px}
+.send svg{width:22px;height:22px}
+.foot{text-align:center;padding:40px 0 10px;color:var(--muted);font-size:.85rem}
+.foot a{color:var(--ocean);text-decoration:underline}
+.toast{position:fixed;left:50%;bottom:120px;transform:translate(-50%,20px);z-index:80;background:var(--ink);color:#fff;padding:11px 18px;border-radius:14px;font-size:.9rem;opacity:0;pointer-events:none;transition:.3s;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.item{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="sun" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="bar1">
+      <a class="brand" href="index.html" data-home><img src="assets/logo.jpg" alt=""><span>Lençóis Center Turismo<small>Barreirinhas</small></span></a>
+      <div class="tools">
+        <div class="lang" role="group" aria-label="Idioma / Language"><button data-l="pt">PT</button><button data-l="en">EN</button><button data-l="es">ES</button></div>
+        <button class="icon-btn" id="share" data-i="shareA" aria-label=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg></button>
+      </div>
+    </div>
+    <div class="hello">
+      <div class="k" data-t="kicker"></div>
+      <h1 data-t="title"></h1>
+      <p data-t="lead"></p>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs" aria-label=""><div class="wrap" id="tabs"><span class="ind" id="ind" aria-hidden="true"></span></div></nav>
+<main class="wrap" id="list"></main>
+<p class="foot wrap"><span data-t="footer"></span> <a href="index.html" data-home data-t="site"></a> · <a href="index.html#privacidade" data-home="#privacidade" data-t="privacy"></a></p>
+
+<div class="dock" id="dock"><div class="dock-in">
+  <span class="cnt" id="cnt">0</span>
+  <span class="txt"><b id="dockT"></b><span id="dockS"></span></span>
+  <button class="go" id="open" data-t="review"></button>
+</div></div>
+
+<dialog class="sheet" id="sheet" aria-labelledby="shT">
+  <div class="sh">
+    <div class="grab" aria-hidden="true"></div>
+    <h2><span id="shT" data-t="yourOrder"></span><button class="x" id="close" aria-label="">×</button></h2>
+    <ul class="lines" id="lines"></ul>
+    <form id="f" novalidate>
+      <div class="fld"><label for="nm" data-t="name"></label><input id="nm" autocomplete="name" maxlength="60"><span class="err" data-t="errName"></span></div>
+      <div class="two">
+        <div class="fld"><label for="dt" data-t="date"></label><input id="dt" type="date"></div>
+        <div class="fld"><span class="vh" id="pxl" data-t="people"></span><label aria-hidden="true" data-t="people"></label>
+          <div class="step" role="group" aria-labelledby="pxl"><button type="button" id="minus" aria-label="−">−</button><output id="px" aria-live="polite">2</output><button type="button" id="plus" aria-label="+">+</button></div></div>
+      </div>
+      <div class="total" id="totWrap"><span data-t="est"></span><strong id="tot"></strong></div>
+      <p class="note" id="note"></p>
+      <label class="consent"><input type="checkbox" id="ok"><span><span data-t="agree"></span> <a href="index.html#privacidade" data-home="#privacidade" target="_blank" data-t="privacy"></a>.</span></label>
+      <p class="cerr" id="cerr" role="alert" data-t="errOk"></p>
+      <button class="send" type="submit"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7a11.7 11.7 0 0 1-4.6-4c-.3-.5-1.1-1.6-1.1-3s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.2Z"/></svg><span data-t="send"></span></button>
+    </form>
+  </div>
+</dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/dados.js"></script>
+<script>
+(()=>{
+const L={
+ pt:{loc:'pt-BR',kicker:'catálogo',title:'Monte seu pedido',lead:'Escolha passeios, quarto e transfer. A gente recebe tudo organizado no WhatsApp.',tabs:'Categorias',
+   passeios:'Passeios',quartos:'Quartos',transfer:'Transfer',night:'/diária',person:'/pessoa',group:'',ask:'Consulte',add:n=>`Adicionar ${n}`,rm:n=>`Remover ${n}`,
+   items:n=>`${n} ${n>1?'itens':'item'}`,review:'Ver pedido',yourOrder:'Seu pedido',name:'Seu nome',errName:'Digite seu nome.',date:'Data da viagem',people:'Pessoas',
+   est:'Estimativa',noEst:'Sob consulta',note:n=>n?`+ ${n} item(ns) sob consulta. Valores confirmados no WhatsApp.`:'Valores de referência, confirmados no WhatsApp.',
+   agree:'Li e concordo com a',privacy:'Política de Privacidade',errOk:'Marque que concorda com a Política de Privacidade.',send:'Enviar no WhatsApp',
+   m0:'Olá! Vim pelo catálogo da Lençóis Center Turismo 🌴',mName:'Nome',mDate:'Data',mPeople:'Pessoas',mItems:'Quero:',mAsk:'Pode me confirmar valores e disponibilidade?',
+   footer:'Lençóis Center Turismo · Barreirinhas - MA ·',site:'Ver site completo',shareA:'Compartilhar catálogo',close:'Fechar',copied:'Link copiado!',added:n=>`${n} no pedido`,empty:'Seu pedido está vazio.',shareText:'Catálogo da Lençóis Center Turismo nos Lençóis Maranhenses:'},
+ en:{loc:'en-US',kicker:'catalog',title:'Build your order',lead:'Pick tours, a room and transfers. We receive everything neatly on WhatsApp.',tabs:'Categories',
+   passeios:'Tours',quartos:'Rooms',transfer:'Transfer',night:'/night',person:'/person',group:'',ask:'Ask us',add:n=>`Add ${n}`,rm:n=>`Remove ${n}`,
+   items:n=>`${n} item${n>1?'s':''}`,review:'View order',yourOrder:'Your order',name:'Your name',errName:'Please enter your name.',date:'Travel date',people:'Guests',
+   est:'Estimate',noEst:'On request',note:n=>n?`+ ${n} item(s) on request. Prices confirmed on WhatsApp.`:'Reference prices, confirmed on WhatsApp.',
+   agree:'I have read and agree to the',privacy:'Privacy Policy',errOk:'Please confirm you agree to the Privacy Policy.',send:'Send on WhatsApp',
+   m0:'Hi! I found the Lençóis Center Turismo catalog 🌴',mName:'Name',mDate:'Date',mPeople:'Guests',mItems:'I would like:',mAsk:'Could you confirm prices and availability?',
+   footer:'Lençóis Center Turismo · Barreirinhas, Brazil ·',site:'See full website',shareA:'Share catalog',close:'Close',copied:'Link copied!',added:n=>`${n} added`,empty:'Your order is empty.',shareText:'Lençóis Center Turismo catalog in Lençóis Maranhenses:'},
+ es:{loc:'es-AR',kicker:'catálogo',title:'Arma tu pedido',lead:'Elige paseos, habitación y traslado. Recibimos todo ordenado por WhatsApp.',tabs:'Categorías',
+   passeios:'Paseos',quartos:'Habitaciones',transfer:'Traslado',night:'/noche',person:'/persona',group:'',ask:'Consultar',add:n=>`Agregar ${n}`,rm:n=>`Quitar ${n}`,
+   items:n=>`${n} ítem${n>1?'s':''}`,review:'Ver pedido',yourOrder:'Tu pedido',name:'Tu nombre',errName:'Escribe tu nombre.',date:'Fecha del viaje',people:'Personas',
+   est:'Estimación',noEst:'A consultar',note:n=>n?`+ ${n} ítem(s) a consultar. Valores confirmados por WhatsApp.`:'Valores de referencia, confirmados por WhatsApp.',
+   agree:'Leí y acepto la',privacy:'Política de Privacidad',errOk:'Marca que aceptas la Política de Privacidad.',send:'Enviar por WhatsApp',
+   m0:'¡Hola! Vi el catálogo de Lençóis Center Turismo 🌴',mName:'Nombre',mDate:'Fecha',mPeople:'Personas',mItems:'Quiero:',mAsk:'¿Me confirmas valores y disponibilidad?',
+   footer:'Lençóis Center Turismo · Barreirinhas, Brasil ·',site:'Ver sitio completo',shareA:'Compartir catálogo',close:'Cerrar',copied:'¡Enlace copiado!',added:n=>`${n} en el pedido`,empty:'Tu pedido está vacío.',shareText:'Catálogo de Lençóis Center Turismo en los Lençóis Maranhenses:'}
+};
+const PAGES={pt:'index.html',en:'en.html',es:'es.html'};
+const WA='5598984754221',$=id=>document.getElementById(id),$$=(q,e=document)=>[...e.querySelectorAll(q)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const qs=new URLSearchParams(location.search);
+let lang=qs.get('lang');if(!L[lang]){try{lang=localStorage.getItem('pc-lang')}catch{}}
+if(!L[lang])lang=(navigator.language||'pt').slice(0,2);if(!L[lang])lang='pt';
+const KEY='pousadaCenter.catalogo';
+let cart=[];try{cart=JSON.parse(localStorage.getItem(KEY))||[]}catch{}
+cart=cart.filter(id=>CATALOGO.some(i=>i.id===id));
+let pax=2;
+const t=(k,...a)=>{const v=L[lang][k];return typeof v==='function'?v(...a):v};
+const brl=v=>'R$ '+Math.round(v).toLocaleString(t('loc'));
+const priceOf=it=>{
+  if(it.cat==='passeios'){const p=PRECOS.passeios[it.chave];return p&&p.preco!=null?{v:p.preco,por:p.por}:null}
+  if(it.cat==='quartos'){const p=PRECOS.quartos[it.chave];return p!=null?{v:p,por:'noite'}:null}
+  const p=PRECOS.transfer[it.chave];return p!=null?{v:p,por:'grupo'}:null;
+};
+const ICON={passeios:'<path d="M2 18c3-3 6-3 10 0s7 3 10 0"/><path d="M5 13l4-7 4 5 3-3 4 5"/>',quartos:'<path d="M3 21V10l9-6 9 6v11"/><path d="M9 21v-6h6v6"/>',transfer:'<path d="M5 17h14l-1.5-6a2 2 0 0 0-2-1.5h-7a2 2 0 0 0-2 1.5Z"/><circle cx="8" cy="17" r="2"/><circle cx="16" cy="17" r="2"/>'};
+const PLUS='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
+const cats=['passeios','quartos','transfer'];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+function render(){
+  document.documentElement.lang=t('loc');document.title=`${t('title')} | Lençóis Center Turismo`;
+  $$('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
+  $('share').setAttribute('aria-label',t('shareA'));$('close').setAttribute('aria-label',t('close'));
+  document.querySelector('.tabs').setAttribute('aria-label',t('tabs'));
+  $$('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===lang));
+  $$('[data-home]').forEach(a=>a.href=PAGES[lang]+(a.dataset.home||''));
+  $$('.tab').forEach(x=>x.remove());
+  cats.forEach(c=>{const b=document.createElement('button');b.className='tab';b.dataset.c=c;b.textContent=t(c);b.onclick=()=>{document.getElementById('c-'+c).scrollIntoView({behavior:RM?'auto':'smooth'})};$('tabs').append(b)});
+  $('list').innerHTML=cats.map(c=>{
+    const items=CATALOGO.filter(i=>i.cat===c);
+    return `<section class="cat" id="c-${c}" aria-labelledby="h-${c}"><h2 id="h-${c}">${t(c)} <small>${t('items',items.length)}</small></h2>`+items.map(it=>{
+      const p=priceOf(it),nm=esc(it.nome[lang]),on=cart.includes(it.id);
+      const unit=p?(p.por==='pessoa'?t('person'):p.por==='noite'?t('night'):''):'';
+      const price=p?`<span class="price">${it.de?`<s>${brl(it.de)}</s>`:''}${brl(p.v)}<small>${unit}</small></span>`:`<span class="price ask">${t('ask')}</span>`;
+      return `<article class="item${on?' sel':''}" data-id="${it.id}">
+        <div class="ph ${c}">${it.tag?`<span class="tag">${esc(it.tag[lang])}</span>`:''}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true">${ICON[c]}</svg><img src="fotos/${it.foto}" alt="" loading="lazy" onerror="this.remove()"></div>
+        <div class="info"><h3>${nm}</h3><p>${esc(it.desc[lang])}</p><div class="row">${price}
+        <button class="add" aria-pressed="${on}" aria-label="${on?t('rm',nm):t('add',nm)}">${PLUS}</button></div></div></article>`}).join('')+`</section>`;
+  }).join('');
+  $$('.item').forEach((el,i)=>{el.querySelector('.add').onclick=e=>toggle(el,e.currentTarget)});
+  reveal();spyInit();dock(false);
+}
+function reveal(){
+  if(RM||!('IntersectionObserver' in window)){$$('.item').forEach(e=>e.classList.add('in'));return}
+  const io=new IntersectionObserver(es=>es.forEach((e,i)=>{if(e.isIntersecting){setTimeout(()=>e.target.classList.add('in'),i*70);io.unobserve(e.target)}}),{rootMargin:'0px 0px -30px 0px'});
+  $$('.item').forEach(e=>io.observe(e));
+}
+let spy;
+function moveInd(b){const ind=$('ind');ind.style.width=b.offsetWidth+'px';ind.style.transform=`translateX(${b.offsetLeft}px)`}
+function spyInit(){
+  if(spy)spy.disconnect();
+  const set=c=>$$('.tab').forEach(b=>{const on=b.dataset.c===c;b.setAttribute('aria-current',on);if(on){moveInd(b);b.scrollIntoView({block:'nearest',inline:'nearest'})}});
+  set('passeios');
+  spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)set(e.target.id.slice(2))}),{rootMargin:'-40% 0px -55% 0px'});
+  $$('.cat').forEach(s=>spy.observe(s));
+}
+addEventListener('resize',()=>{const b=document.querySelector('.tab[aria-current="true"]');if(b)moveInd(b)});
+function save(){try{localStorage.setItem(KEY,JSON.stringify(cart))}catch{}}
+function toggle(el,btn){
+  const id=el.dataset.id,it=CATALOGO.find(i=>i.id===id),on=!cart.includes(id),nm=it.nome[lang];
+  cart=on?[...cart,id]:cart.filter(x=>x!==id);save();
+  el.classList.toggle('sel',on);btn.setAttribute('aria-pressed',on);btn.setAttribute('aria-label',on?t('rm',nm):t('add',nm));
+  if(on){fly(btn);toast(t('added',nm));if(navigator.vibrate)navigator.vibrate(12)}
+  dock(on);
+}
+function fly(from){
+  if(RM)return;const a=from.getBoundingClientRect(),b=$('cnt').getBoundingClientRect();
+  if(!$('dock').classList.contains('show'))return;
+  const d=document.createElement('span');d.className='fly';document.body.append(d);
+  const x0=a.left+a.width/2-8,y0=a.top+a.height/2-8,x1=b.left+b.width/2-8,y1=b.top+b.height/2-8;
+  d.animate([{transform:`translate(${x0}px,${y0}px) scale(1)`},{transform:`translate(${(x0+x1)/2}px,${Math.min(y0,y1)-120}px) scale(1.2)`,offset:.5},{transform:`translate(${x1}px,${y1}px) scale(.4)`}],{duration:650,easing:'cubic-bezier(.5,0,.3,1)'}).onfinish=()=>d.remove();
+}
+function totals(){
+  let total=0,pending=0;const lines=[];
+  cart.forEach(id=>{const it=CATALOGO.find(i=>i.id===id),p=priceOf(it);
+    if(!p){pending++;lines.push([it.nome[lang],t('ask'),id]);return}
+    const v=p.por==='pessoa'?p.v*pax:p.v;total+=v;lines.push([it.nome[lang]+(p.por==='pessoa'?` (${pax}× ${brl(p.v)})`:p.por==='noite'?` ${t('night')}`:''),brl(v),id])});
+  return {total,pending,lines};
+}
+function dock(pop){
+  const n=cart.length,{total}=totals();
+  $('dock').classList.toggle('show',n>0);$('cnt').textContent=n;
+  $('dockT').textContent=t('items',n);$('dockS').textContent=total?`${t('est')}: ${brl(total)}`:t('noEst');
+  if(pop){const c=$('cnt');c.classList.remove('pop');void c.offsetWidth;c.classList.add('pop')}
+}
+function sheetFill(){
+  const {total,pending,lines}=totals();
+  $('lines').innerHTML=lines.length?lines.map(([a,b,id])=>`<li><span>${esc(a)}</span><span>${esc(b)}<button type="button" data-rm="${id}" aria-label="${esc(t('rm',a))}">×</button></span></li>`).join(''):`<li><span>${t('empty')}</span></li>`;
+  $$('[data-rm]').forEach(b=>b.onclick=()=>{cart=cart.filter(x=>x!==b.dataset.rm);save();render();sheetFill();if(!cart.length)$('sheet').close()});
+  $('tot').textContent=total?brl(total):t('noEst');$('note').textContent=t('note',pending);$('px').textContent=pax;
+}
+const sheet=$('sheet');
+$('open').onclick=()=>{sheetFill();sheet.showModal();document.body.classList.add('lock');setTimeout(()=>$('nm').focus(),300)};
+$('close').onclick=()=>sheet.close();
+sheet.addEventListener('close',()=>{document.body.classList.remove('lock');$('open').focus()});
+sheet.addEventListener('click',e=>{if(e.target===sheet)sheet.close()});
+$('minus').onclick=()=>{pax=Math.max(1,pax-1);sheetFill();dock()};
+$('plus').onclick=()=>{pax=Math.min(30,pax+1);sheetFill();dock()};
+const pad=n=>String(n).padStart(2,'0'),d=new Date();$('dt').min=`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+$('f').addEventListener('submit',e=>{
+  e.preventDefault();
+  const nm=$('nm').value.trim(),okN=nm.length>=2,okC=$('ok').checked;
+  $('nm').closest('.fld').classList.toggle('bad',!okN);$('nm').setAttribute('aria-invalid',!okN);$('cerr').classList.toggle('show',!okC);
+  if(!okN){$('nm').focus();return}if(!okC){$('ok').focus();return}
+  const {total,lines}=totals();
+  const dt=$('dt').value?new Date($('dt').value+'T12:00:00').toLocaleDateString(t('loc')):'—';
+  const txt=[t('m0'),'',`👤 ${t('mName')}: ${nm}`,`📅 ${t('mDate')}: ${dt}`,`👥 ${t('mPeople')}: ${pax}`,'',t('mItems'),...lines.map(([a,b])=>`• ${a}: ${b}`),
+    ...(total?['',`💰 ${t('est')}: ${brl(total)}`]:[]),'',t('mAsk')].join('\n');
+  const url=`https://wa.me/${WA}?text=${encodeURIComponent(txt)}`;
+  try{sessionStorage.setItem('pc-last',JSON.stringify({url,txt,nome:nm}))}catch{}
+  window.open(url,'_blank','noopener');
+  setTimeout(()=>{location.href=`obrigado.html?lang=${lang}&from=catalogo`},900);
+});
+$$('.lang button').forEach(b=>b.onclick=()=>{lang=b.dataset.l;try{localStorage.setItem('pc-lang',lang)}catch{};history.replaceState(null,'',`?lang=${lang}`);render()});
+const toastEl=$('toast');let tt;const toast=m=>{toastEl.textContent=m;toastEl.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>toastEl.classList.remove('show'),1800)};
+$('share').onclick=async()=>{
+  const url=location.origin+location.pathname+`?lang=${lang}`;
+  if(navigator.share){try{await navigator.share({title:'Lençóis Center Turismo',text:t('shareText'),url})}catch{}return}
+  try{await navigator.clipboard.writeText(url);toast(t('copied'))}catch{}
+};
+render();
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Página não encontrada | Lençóis Center Turismo</title>
+<meta name="theme-color" content="#0e3557">
+<link rel="icon" href="/assets/icon-192.png" type="image/png">
+<style>
+@font-face{font-family:'Fraunces';src:url(/assets/fonts/fraunces.woff2) format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:'DM Sans';src:url(/assets/fonts/dmsans-700.woff2) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'Caveat';src:url(/assets/fonts/caveat-700.woff2) format('woff2');font-weight:700;font-display:swap}
+*{margin:0;padding:0;box-sizing:border-box}
+body{min-height:100svh;display:grid;place-items:center;text-align:center;font-family:'DM Sans',system-ui,sans-serif;color:#fff;overflow:hidden;
+  background:linear-gradient(180deg,#0b2a47,#1d4f7c 40%,#e88a4a 75%,#f7c27a)}
+.big{font-family:'Fraunces',serif;font-weight:800;font-size:clamp(7rem,30vw,16rem);line-height:.9;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.85);animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-12px)}}
+.k{font-family:'Caveat',cursive;font-size:1.7rem;color:#ffd27a}
+h1{font-family:'Fraunces',serif;font-size:clamp(1.8rem,5vw,2.6rem);margin:6px 0 10px}
+p{opacity:.9;max-width:380px;margin:0 auto 26px}
+a{display:inline-block;background:#f39a2b;color:#0e3557;font-weight:700;padding:15px 26px;border-radius:999px;text-decoration:none;position:relative;z-index:2}
+a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.c{position:relative;z-index:2;padding:0 6% 120px}
+svg{position:fixed;left:0;bottom:0;width:100%;height:160px}
+.w{animation:wave 7s ease-in-out infinite alternate}@keyframes wave{to{transform:translateX(-40px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<div class="c">
+  <div class="big" aria-hidden="true">404</div>
+  <div class="k" id="k">ops, se perdeu nas dunas?</div>
+  <h1 id="h">Essa página não existe</h1>
+  <p id="p">Acontece até com quem conhece os Lençóis. Volte para o início e continue sua viagem.</p>
+  <a href="/" id="a">Voltar ao início</a>
+</div>
+<svg viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M0 60 Q240 0 520 50 Q760 90 980 30 Q1200 0 1440 40 V160 H0Z" fill="#f2c993" opacity=".8"/>
+  <path class="w" d="M-60 110 Q200 85 460 100 T960 95 T1500 100 V160 H-60Z" fill="#3fb5c9"/>
+  <path class="w" d="M-60 130 Q260 115 540 125 T1100 122 T1500 128 V160 H-60Z" fill="#1f6f99" style="animation-duration:9s"/>
+</svg>
+<script>
+const l=(navigator.language||'pt').slice(0,2);
+const T={en:['lost in the dunes?','This page doesn\'t exist','It happens even to locals. Head back to the start and continue your trip.','Back to home','/en'],
+ es:['¿te perdiste en las dunas?','Esta página no existe','Le pasa hasta a quien conoce los Lençóis. Vuelve al inicio y sigue tu viaje.','Volver al inicio','/es']}[l];
+if(T){document.documentElement.lang=l;['k','h','p','a'].forEach((id,i)=>document.getElementById(id).textContent=T[i]);document.getElementById('a').href=T[4];document.title=T[1]+' | Lençóis Center Turismo'}
+</script>
+</body>
+</html>
