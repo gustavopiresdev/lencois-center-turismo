@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /obrigado
 
-Sitemap: https://pousadacenter.com.br/sitemap.xml
+Sitemap: https://lencoiscenter.netlify.app/sitemap.xml

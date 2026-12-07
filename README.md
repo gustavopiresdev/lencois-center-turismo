@@ -2,7 +2,7 @@
 
 Site trilíngue (português, inglês e espanhol) para a **Lençóis Center Turismo**, empresa de hospedagem, passeios e transfer privativo em Barreirinhas, nos Lençóis Maranhenses (MA).
 
-**Ver online:** https://claude.ai/artifact/Aa1menS1kK2GGKT5xEkhke
+**Ver online:** https://lencoiscenter.netlify.app
 
 ![Abertura do site](screenshots/hero.jpg)
 

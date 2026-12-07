@@ -1,9 +1,10 @@
 /* Lençóis Center Turismo — service worker: funciona offline e carrega mais rápido */
-const V='pc-v1';
+const V='pc-8b3cd159ee';
 const CORE=['./','index.html','en.html','es.html','catalogo.html','obrigado.html','404.html','manifest.webmanifest',
  'assets/dados.js','assets/logo.jpg','assets/icon-192.png','assets/fonts/fraunces.woff2','assets/fonts/dmsans-400.woff2',
  'assets/fonts/dmsans-500.woff2','assets/fonts/dmsans-700.woff2','assets/fonts/caveat-700.woff2'];
-self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
+// cada arquivo é guardado separadamente: se um faltar, a instalação não falha
+self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>Promise.allSettled(CORE.map(u=>c.add(u)))).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{
   const r=e.request;if(r.method!=='GET'||new URL(r.url).origin!==location.origin)return;
