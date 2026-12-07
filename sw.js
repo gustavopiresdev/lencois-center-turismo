@@ -1,6 +1,6 @@
 /* Lençóis Center Turismo — service worker: funciona offline e carrega mais rápido */
-const V='pc-3ef05ee57c';
-const CORE=['./','index.html','en.html','es.html','catalogo.html','obrigado.html','404.html','manifest.webmanifest',
+const V='pc-fe97a99657';
+const CORE=['./','index.html','en.html','es.html','catalogo.html','catalogo-en.html','catalogo-es.html','obrigado.html','404.html','manifest.webmanifest',
  'assets/dados.js','assets/logo.jpg','assets/icon-192.png','assets/fonts/fraunces.woff2','assets/fonts/dmsans-400.woff2',
  'assets/fonts/dmsans-500.woff2','assets/fonts/dmsans-700.woff2','assets/fonts/caveat-700.woff2'];
 // cada arquivo é guardado separadamente: se um faltar, a instalação não falha
