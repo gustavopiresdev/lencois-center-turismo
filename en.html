@@ -1132,73 +1132,6 @@ section:has(>.wrap>.cta){margin-bottom:0!important}
 }
 .slides picture{display:contents}
 
-/* ===================== v26: THE LUMINOUS JOURNEY ===================== */
-.lj{position:relative;overflow:hidden;color:#fff;isolation:isolate;padding:110px 0 70px;min-height:min(100svh,920px);display:flex;align-items:center;background:#0a2741}
-.lj-bg{position:absolute;inset:-6% 0;z-index:-2;will-change:transform}
-.lj-bg img{width:100%;height:100%;object-fit:cover;object-position:50% 58%;display:block}
-.lj::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;
-  background:linear-gradient(180deg,rgba(7,24,42,.72) 0%,rgba(7,24,42,.38) 30%,rgba(7,24,42,.18) 52%,rgba(7,24,42,.5) 82%,rgba(7,24,42,.78) 100%),radial-gradient(120% 60% at 50% 28%,rgba(7,24,42,.35),transparent 70%)}
-.lj-in{width:100%}
-.lj-eyebrow,.lj-foot{display:flex;align-items:center;justify-content:center;gap:22px;font-size:.74rem;font-weight:700;letter-spacing:.42em;text-transform:uppercase;color:#ffd99a;text-align:center}
-.lj-eyebrow i,.lj-foot i{flex:0 1 110px;height:1px;background:linear-gradient(90deg,transparent,rgba(255,217,154,.7))}
-.lj-eyebrow i:last-child,.lj-foot i:last-child{background:linear-gradient(90deg,rgba(255,217,154,.7),transparent)}
-.lj-title{font-family:'Fraunces',serif;font-weight:600;text-align:center;font-size:clamp(2.3rem,5vw,4.4rem);line-height:1.02;letter-spacing:-.025em;max-width:21ch;margin:22px auto 0;text-wrap:balance;text-shadow:0 2px 30px rgba(0,0,0,.35)}
-.lj-title em{font-style:italic;font-weight:500;color:#f3b14a}
-.lj-foot{margin-top:10px;letter-spacing:.32em;color:rgba(255,255,255,.82)}
-.lj-foot svg{width:16px;height:16px;color:#f3b14a;flex:none;margin-right:-8px}
-.lj-stage{position:relative;height:330px;margin:34px 0 26px}
-.lj-line{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.lj-v{display:none}
-.lj-line path{fill:none;stroke-linecap:round}
-.lj-glow{stroke:#ffc864;stroke-opacity:.22;stroke-width:16;vector-effect:non-scaling-stroke}
-.lj-mid{stroke:#ffcf7a;stroke-opacity:.45;stroke-width:5;vector-effect:non-scaling-stroke}
-.lj-core{stroke:url(#ljG);stroke-width:1.8;vector-effect:non-scaling-stroke}
-.lj-v .lj-core{stroke:url(#ljGv)}
-.lj-run{stroke:#fff6e0;stroke-width:3;vector-effect:non-scaling-stroke;opacity:0}
-@media(min-width:761px) and (hover:hover){.lj-h .lj-glow{filter:blur(5px)}}
-.lj-pts{list-style:none;margin:0;padding:0}
-.lj-pts li{position:absolute;width:0;height:0}
-.lj-node{position:absolute;left:0;top:0;width:44px;height:44px;margin:-22px 0 0 -22px;display:grid;place-items:center;pointer-events:none}
-.lj-node::before{content:'';position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,rgba(255,214,140,.75) 0,rgba(255,190,90,.28) 38%,transparent 70%);opacity:0;transform:scale(.3);transition:opacity .9s ease,transform 1.2s cubic-bezier(.2,.8,.2,1)}
-.lj-node i{width:9px;height:9px;border-radius:50%;background:#fff7e6;box-shadow:0 0 0 2px rgba(255,210,122,.9),0 0 14px 3px rgba(255,200,100,.9);opacity:0;transform:scale(.2);transition:opacity .5s ease,transform .7s cubic-bezier(.3,1.6,.5,1)}
-.lj-pts li.lit .lj-node::before{opacity:1;transform:none}
-.lj-pts li.lit .lj-node i{opacity:1;transform:none}
-.lj-tag{position:absolute;left:0;display:flex;align-items:center;gap:14px;white-space:nowrap;transform:translate(-50%,0);padding:14px 22px 14px 18px;border-radius:18px;font-weight:600;font-size:.98rem;line-height:1.25;color:#fff;
-  background:linear-gradient(160deg,rgba(255,255,255,.2),rgba(255,255,255,.06) 60%,rgba(255,255,255,.1));border:1px solid rgba(255,255,255,.32);
-  -webkit-backdrop-filter:blur(10px) saturate(140%);backdrop-filter:blur(10px) saturate(140%);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -1px 0 rgba(255,255,255,.06),0 18px 40px -18px rgba(0,0,0,.6);
-  opacity:0;translate:0 10px;transition:opacity .9s ease,translate 1s cubic-bezier(.2,.8,.2,1)}
-.lj-tag svg{width:26px;height:26px;color:#f3b14a;flex:none}
-.lj-tag::after{content:'';position:absolute;left:calc(50% + var(--cx,0px));width:1px;height:34px;background:linear-gradient(var(--dir,180deg),rgba(255,214,140,.9),rgba(255,214,140,0));transform:scaleY(0);transition:transform .6s ease .15s}
-.lj-pts li:nth-child(odd) .lj-tag{bottom:34px}
-.lj-pts li:nth-child(odd) .lj-tag::after{top:100%;transform-origin:bottom;--dir:0deg}
-.lj-pts li:nth-child(even) .lj-tag{top:34px}
-.lj-pts li:nth-child(even) .lj-tag::after{bottom:100%;transform-origin:top}
-.lj-pts li.lit .lj-tag{opacity:1;translate:0 0}
-.lj-pts li.lit .lj-tag::after{transform:scaleY(1)}
-.no-js .lj-pts li .lj-tag,.no-js .lj-node i,.no-js .lj-node::before{opacity:1;translate:none;transform:none}
-@media(max-width:760px){
-  .lj-title{max-width:14ch}
-  .lj{padding:92px 0 56px;min-height:0}
-  .lj-eyebrow,.lj-foot{letter-spacing:.24em;font-size:.64rem;gap:12px}
-  .lj-eyebrow i,.lj-foot i{flex-basis:34px}
-  .lj-title{font-size:clamp(2.1rem,9.4vw,2.8rem)}
-  .lj-stage{height:560px;margin:26px 0 18px}
-  .lj-h{display:none}.lj-v{display:block;left:50%;width:120px;margin-left:-60px}
-  .lj-tag{white-space:normal;width:min(41vw,170px);padding:12px 14px;gap:10px;font-size:.86rem;border-radius:16px;transform:none;
-    background:linear-gradient(160deg,rgba(18,48,78,.62),rgba(10,32,56,.5));border-color:rgba(255,255,255,.26)}
-  .lj-tag svg{width:22px;height:22px}
-  .lj-tag::after{top:50%!important;bottom:auto!important;left:auto;height:1px;width:22px;transform:scaleX(0);background:linear-gradient(90deg,rgba(255,214,140,0),rgba(255,214,140,.9))}
-  .lj-pts li .lj-tag{top:0!important;bottom:auto!important;translate:0 -50%}
-  .lj-pts li:nth-child(odd) .lj-tag{right:26px;left:auto}
-  .lj-pts li:nth-child(odd) .lj-tag::after{left:100%}
-  .lj-pts li:nth-child(even) .lj-tag{left:26px}
-  .lj-pts li:nth-child(even) .lj-tag::after{right:100%;background:linear-gradient(90deg,rgba(255,214,140,.9),rgba(255,214,140,0))}
-  .lj-pts li.lit .lj-tag{translate:0 -50%}
-  .lj-pts li.lit .lj-tag::after{transform:scaleX(1)}
-  .lj-pts li .lj-tag{opacity:0;translate:0 calc(-50% + 10px)}
-}
-@media(prefers-reduced-motion:reduce){.lj-tag,.lj-node i,.lj-node::before,.lj-tag::after{transition:none!important}.lj-bg{transform:none!important}}
 .hero h1,.hero .lead,.hero-serv,.hero-wa{text-shadow:0 2px 18px rgba(0,0,0,.45)}
 
 /* v27: leitura do topo sobre o pôr do sol */
@@ -1211,11 +1144,6 @@ section:has(>.wrap>.cta){margin-bottom:0!important}
 .hero .btn-ghost:hover{background:#fff;color:var(--navy)}
 .hero-serv a{opacity:.95}
 
-/* v28: diferenciais só com o caminho de luz */
-.lj{min-height:0!important;padding:70px 0 64px!important;background:radial-gradient(70% 120% at 50% 50%,#0f3558 0%,#0a2741 55%,#071d31 100%)!important}
-.lj::before{background:radial-gradient(60% 40% at 50% 55%,rgba(243,177,74,.10),transparent 70%)!important}
-.lj-stage{margin:0!important;height:300px}
-@media(max-width:760px){.lj{padding:40px 0 34px!important}.lj-stage{height:540px}}
 
 /* v28: galeria em colagem 3D (fotos dos hóspedes e dos passeios) */
 .gal.collage{display:block!important;position:relative;container-type:inline-size;aspect-ratio:100/84;margin-top:20px;perspective:1400px}
@@ -1323,25 +1251,6 @@ section:has(>.wrap>.cta){margin-bottom:0!important}
   .casa.pano figure:nth-child(2){border-radius:18px 0 0 18px}.casa.pano figure:nth-child(3){border-radius:0 18px 18px 0}
 }
 
-/* v32: caminho de luz vivo */
-.lj{margin:40px 0}
-.lj-dust{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
-.lj-in{position:relative;z-index:1}
-.lj-pts li.lit .lj-node::before{animation:ljHalo 3.2s ease-in-out infinite;animation-delay:var(--hd,0s)}
-@keyframes ljHalo{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.35);opacity:.55}}
-.lj-pts li.lit .lj-node i{animation:ljCore 3.2s ease-in-out infinite;animation-delay:var(--hd,0s)}
-@keyframes ljCore{0%,100%{box-shadow:0 0 0 2px rgba(255,210,122,.9),0 0 14px 3px rgba(255,200,100,.9)}50%{box-shadow:0 0 0 3px rgba(255,220,150,1),0 0 26px 8px rgba(255,200,100,.95)}}
-.lj-pts li .lj-tag{translate:0 12px}
-.lj-pts li.lit .lj-tag{translate:0 0;animation:ljFloat 5.5s ease-in-out infinite alternate;animation-delay:calc(var(--hd,0s) + .9s)}
-@keyframes ljFloat{from{translate:0 0}to{translate:0 -7px}}
-.lj-run{opacity:0}
-.lj.flow .lj-run{opacity:.9}
-@media(max-width:760px){
-  .lj-pts li .lj-tag{translate:0 calc(-50% + 10px)}
-  .lj-pts li.lit .lj-tag{translate:0 -50%;animation:ljFloatM 5.5s ease-in-out infinite alternate;animation-delay:calc(var(--hd,0s) + .9s)}
-  @keyframes ljFloatM{from{translate:0 -50%}to{translate:0 calc(-50% - 5px)}}
-}
-@media(prefers-reduced-motion:reduce){.lj-pts li.lit .lj-node::before,.lj-pts li.lit .lj-node i,.lj-pts li.lit .lj-tag{animation:none!important}.lj-dust{display:none}}
 
 /* ===================== v33: POTENCIALIZAÇÃO ===================== */
 /* passeios — palco */
@@ -1598,7 +1507,6 @@ section:has(>.wrap>.cta){margin-bottom:0!important}
 .mq-t{display:flex;align-items:center;gap:clamp(18px,2.4vw,36px);width:max-content;will-change:transform;font:500 italic clamp(2.4rem,6.2vw,5.6rem)/1 'Fraunces',Georgia,serif;letter-spacing:-.02em;white-space:nowrap}
 .mq-t span{color:var(--navy)}.mq-t span:nth-of-type(even){color:transparent;-webkit-text-stroke:1.2px var(--navy)}
 .mq-t i{font-style:normal;font-size:.4em;color:var(--sun)}
-.mq-b{background:var(--navy);border:0}.mq-b span{color:#fff}.mq-b span:nth-of-type(even){-webkit-text-stroke-color:rgba(255,255,255,.7)}
   display:grid;place-items:center;transition:width .35s cubic-bezier(.2,.7,.2,1),height .35s cubic-bezier(.2,.7,.2,1),margin .35s cubic-bezier(.2,.7,.2,1),background .3s,border-color .3s,opacity .3s;opacity:0}
 .cur span{font:700 .66rem/1 'DM Sans',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#0b2033;opacity:0;transition:opacity .2s}
 .cur.on{opacity:1}.cur.lbl{width:72px;height:72px;margin:-36px 0 0 -36px;background:#ffc83d;border-color:#ffc83d;mix-blend-mode:normal}.cur.lbl span{opacity:1}
@@ -1655,12 +1563,6 @@ section:has(>.wrap>.cta){margin-bottom:0!important}
   .ring-ui .ring-arr[data-d="-1"]{margin-left:auto}.ring-ui .ring-arr[data-d="1"]{margin-right:auto}
 }
 
-/* variante A: a noite da rosa continua até o amanhecer */
-.lj{margin-top:0!important;padding:60px 0 230px!important;background:linear-gradient(180deg,#0d2a42 0%,#0d2a42 62%,#1c3a52 72%,#6b5a52 84%,#d9a777 93%,#fffaf1 100%)!important}
-.lj::before{background:radial-gradient(60% 40% at 50% 38%,rgba(255,200,120,.08),transparent 70%)!important}
-.lj-bg{display:none}
-.lj-eyebrow{color:#f3b14a;margin-bottom:14px}
-.lj-title{margin:0 auto 6px}
 
 /* v42: anoitecer antes da rosa */
 .dusk{height:34vh;background:linear-gradient(180deg,var(--cream) 0%,#e9d9c2 22%,#8d7f78 52%,#2a3f55 78%,#0d2a42 100%);margin-top:-1px}
@@ -2031,6 +1933,29 @@ section{content-visibility:visible}
 @media(max-height:720px) and (min-width:761px){.ring-head p{display:none}.ring-pin{padding-top:76px}}
 @media(prefers-reduced-motion:reduce){.ring-sec{height:auto}.ring-pin{position:relative;height:auto}.ring-steps{display:none}}
 @media(max-width:760px){.hp-pin{position:relative}.hp-stick{position:sticky;top:80px}.hp-stick .casa.arcos{scroll-snap-type:none!important}}
+
+/* v55 hierarquia: complementares compactos */
+#quando .wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(28px,5vw,70px);align-items:center}
+#quando .sec-head{margin-bottom:0;text-align:left}
+#quando .sec-head h2{font-size:clamp(1.9rem,3.2vw,2.7rem)}
+#quando .season{padding:24px 26px}
+#quando .months{height:130px;margin:4px 0 8px}
+#quando .legend{margin-top:10px;gap:12px;font-size:.8rem}
+#quando .season-tip{margin-top:14px;padding:12px 14px;font-size:.88rem}
+#quando,#roteiros,#mapa{padding-bottom:clamp(40px,6vw,80px)}
+.faq-sec{padding:clamp(48px,6vw,80px) 0}
+.faq-side h2{font-size:clamp(2rem,3.4vw,3rem)!important;margin:8px 0 18px!important}
+.faq-grid .q{padding-left:48px}
+.faq-grid .q-n{top:19px}
+.faq-grid .q button{font-size:clamp(1rem,1.3vw,1.18rem)!important;padding:15px 0!important;gap:16px}
+.faq-grid .q button::after{width:32px!important;height:32px!important}
+.faq-grid .q .a p{padding-bottom:16px;font-size:.95rem}
+@media(max-width:900px){#quando .wrap{grid-template-columns:1fr;gap:18px}}
+@media(max-width:760px){
+  #quando .months{height:104px}#quando .season{padding:16px}#quando .legend{font-size:.74rem;gap:8px}
+  .faq-grid{gap:18px!important}.faq-side{position:static}.faq-side h2{margin-bottom:12px!important}
+  .faq-help{padding-top:14px}.faq-grid .q{padding-left:36px}.faq-grid .q-n{top:17px}
+  .faq-grid .q button{padding:13px 0!important;font-size:1rem!important}}
 </style>
 <link rel="preload" as="image" media="(min-aspect-ratio: 4/5)" href="fotos/hero-1-960.webp" imagesrcset="fotos/hero-1-480.webp 480w, fotos/hero-1-960.webp 960w, fotos/hero-1-1600.webp 1600w, fotos/hero-1-2200.webp 2200w" imagesizes="100vw" fetchpriority="high">
 <link rel="preload" as="image" media="(max-aspect-ratio: 4/5)" href="fotos/hero-1m-960.webp" imagesrcset="fotos/hero-1m-720.webp 720w, fotos/hero-1m-960.webp 960w, fotos/hero-1m-1600.webp 1600w, fotos/hero-1m-2200.webp 2200w" imagesizes="75vh" fetchpriority="high">
@@ -2308,125 +2233,17 @@ section{content-visibility:visible}
 </section>
 
 <!-- ============ DIFERENCIAIS (caminho de luz) ============ -->
-<section class="lj" aria-label="Highlights">
-  <canvas class="lj-dust" aria-hidden="true"></canvas>
-  <div class="wrap lj-in">
-    <p class="lj-eyebrow" aria-hidden="true"><i></i>Highlights<i></i></p>
-    <h2 class="lj-title">All in <em>one place</em></h2>
-    <div class="lj-stage">
-      <svg class="lj-line lj-h" viewBox="0 0 1440 300" preserveAspectRatio="none" aria-hidden="true">
-        <defs><linearGradient id="ljG" x1="0" x2="1"><stop offset="0" stop-color="#ffe2a8" stop-opacity=".2"/><stop offset=".15" stop-color="#ffd27a"/><stop offset=".85" stop-color="#ffd27a"/><stop offset="1" stop-color="#ffe2a8" stop-opacity=".2"/></linearGradient></defs>
-        <path class="lj-glow" d="M-20 176C120 170 220 150 300 132C380 114 470 122 560 156C650 190 740 196 830 168C920 140 990 112 1080 110C1170 108 1250 140 1330 156C1390 168 1430 166 1460 164"/><path class="lj-mid" d="M-20 176C120 170 220 150 300 132C380 114 470 122 560 156C650 190 740 196 830 168C920 140 990 112 1080 110C1170 108 1250 140 1330 156C1390 168 1430 166 1460 164"/><path class="lj-core" id="ljPathH" d="M-20 176C120 170 220 150 300 132C380 114 470 122 560 156C650 190 740 196 830 168C920 140 990 112 1080 110C1170 108 1250 140 1330 156C1390 168 1430 166 1460 164"/><path class="lj-run" d="M-20 176C120 170 220 150 300 132C380 114 470 122 560 156C650 190 740 196 830 168C920 140 990 112 1080 110C1170 108 1250 140 1330 156C1390 168 1430 166 1460 164"/>
-      </svg>
-      <svg class="lj-line lj-v" viewBox="0 0 200 1000" preserveAspectRatio="none" aria-hidden="true">
-        <defs><linearGradient id="ljGv" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ffe2a8" stop-opacity=".2"/><stop offset=".1" stop-color="#ffd27a"/><stop offset=".9" stop-color="#ffd27a"/><stop offset="1" stop-color="#ffe2a8" stop-opacity=".2"/></linearGradient></defs>
-        <path class="lj-glow" d="M100 0C150 70 160 140 110 220C60 300 40 360 90 440C140 520 165 600 120 690C80 770 55 850 95 920C115 960 110 990 100 1010"/><path class="lj-mid" d="M100 0C150 70 160 140 110 220C60 300 40 360 90 440C140 520 165 600 120 690C80 770 55 850 95 920C115 960 110 990 100 1010"/><path class="lj-core" id="ljPathV" d="M100 0C150 70 160 140 110 220C60 300 40 360 90 440C140 520 165 600 120 690C80 770 55 850 95 920C115 960 110 990 100 1010"/><path class="lj-run" d="M100 0C150 70 160 140 110 220C60 300 40 360 90 440C140 520 165 600 120 690C80 770 55 850 95 920C115 960 110 990 100 1010"/>
-      </svg>
-      <ol class="lj-pts"><li><span class="lj-node" aria-hidden="true"><i></i></span><span class="lj-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11Z"/><circle cx="12" cy="10" r="2.4"/></svg><span>Tours from Barreirinhas</span></span></li><li><span class="lj-node" aria-hidden="true"><i></i></span><span class="lj-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10.5a11 11 0 0 1 15 0M7.8 13.8a6.4 6.4 0 0 1 8.4 0"/><circle cx="12" cy="17.6" r="1.1" fill="currentColor" stroke="none"/></svg><span>Wi-Fi and breakfast</span></span></li><li><span class="lj-node" aria-hidden="true"><i></i></span><span class="lj-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 15.5V12l2-4.6A1.6 1.6 0 0 1 7 6.5h10a1.6 1.6 0 0 1 1.5.9l2 4.6v3.5"/><path d="M3.5 12h17M3.5 15.5h17"/><circle cx="7.6" cy="17" r="1.5"/><circle cx="16.4" cy="17" r="1.5"/></svg><span>Transfer from São Luís</span></span></li><li><span class="lj-node" aria-hidden="true"><i></i></span><span class="lj-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 14v-2a7.5 7.5 0 0 1 15 0v2"/><rect x="3.5" y="13" width="3.6" height="6" rx="1.4"/><rect x="16.9" y="13" width="3.6" height="6" rx="1.4"/><path d="M18.7 19c0 1.4-1.6 2.2-4.2 2.2"/></svg><span>Talk directly to the owner</span></span></li></ol>
-    </div>
-  </div>
-</section>
-
-<!-- ============ MAPA ============ -->
-<section class="sec" id="mapa" style="padding-top:0">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <p class="kicker" aria-hidden="true"><b>04</b><i></i><span>Map</span></p>
-      <h2>Tour map</h2>
-      <p>Tap the pins to see what each place is like, how long it takes and which tour goes there.</p>
-    </div>
-    <div class="mapwrap">
-      <div>
-        <div class="map-ill reveal"><svg viewBox="0 0 1000 620" role="img" aria-label="Illustrated map of the Lençóis Maranhenses region">
-  <rect width="1000" height="620" fill="#3fb5c9"/>
-  <path d="M0 0H1000V118Q900 136 800 120Q760 112 740 128Q700 150 640 136Q520 112 400 140Q260 170 120 150Q60 142 0 160Z" fill="#1f6f99"/>
-  <g stroke="#fff" stroke-opacity=".35" stroke-width="2" fill="none"><path d="M60 60q20-8 40 0t40 0"/><path d="M420 50q20-8 40 0t40 0"/><path d="M860 40q20-8 40 0t40 0"/><path d="M250 95q20-8 40 0t40 0"/></g>
-  <text x="500" y="72" text-anchor="middle" fill="#fff" fill-opacity=".85" font-family="Fraunces,serif" font-size="22" font-style="italic">Atlantic Ocean</text>
-  <path d="M0 160Q60 142 120 150Q260 170 400 140Q520 112 640 136Q700 150 740 128Q760 112 800 120Q900 136 1000 118V620H0Z" fill="#f6ead3"/>
-  <path d="M40 190Q220 170 400 180Q560 175 690 200Q700 330 640 470Q420 520 220 500Q80 480 40 420Z" fill="#fbf3e2"/>
-  <g fill="#e9cf9e" opacity=".9"><path d="M60 250q60-30 120 0q-60 14-120 0Z"/><path d="M230 220q70-30 140 0q-70 16-140 0Z"/><path d="M420 240q60-28 120 0q-60 14-120 0Z"/><path d="M120 340q70-32 140 0q-70 16-140 0Z"/><path d="M320 380q60-28 120 0q-60 14-120 0Z"/><path d="M520 320q50-24 100 0q-50 12-100 0Z"/><path d="M200 440q60-26 120 0q-60 12-120 0Z"/><path d="M460 450q50-24 100 0q-50 12-100 0Z"/></g>
-  <g fill="#3fb5c9"><ellipse cx="160" cy="290" rx="34" ry="12"/><ellipse cx="300" cy="300" rx="26" ry="10"/><ellipse cx="430" cy="350" rx="40" ry="14"/><ellipse cx="470" cy="305" rx="18" ry="8"/><ellipse cx="380" cy="420" rx="24" ry="9"/><ellipse cx="560" cy="410" rx="34" ry="12"/><ellipse cx="600" cy="380" rx="16" ry="7"/><ellipse cx="250" cy="400" rx="30" ry="11"/><ellipse cx="520" cy="250" rx="22" ry="8"/><ellipse cx="110" cy="400" rx="22" ry="8"/></g>
-  <text x="330" y="232" text-anchor="middle" fill="#b4500f" font-family="Fraunces,serif" font-size="20" font-style="italic">Lençóis National Park</text>
-  <path d="M720 600Q700 540 735 480Q770 420 720 370Q680 320 715 260Q745 210 760 170Q768 140 775 118" fill="none" stroke="#1f6f99" stroke-width="16" stroke-linecap="round"/>
-  <path d="M720 600Q700 540 735 480Q770 420 720 370Q680 320 715 260Q745 210 760 170Q768 140 775 118" fill="none" stroke="#3fb5c9" stroke-width="9" stroke-linecap="round"/>
-  <text x="800" y="400" fill="#1f6f99" font-family="Fraunces,serif" font-size="16" font-style="italic" transform="rotate(68 800 400)">Preguiças River</text>
-  <g fill="#e9cf9e"><path d="M790 250q40-20 80 0q-40 10-80 0Z"/><path d="M800 290q30-16 60 0q-30 8-60 0Z"/></g>
-  <path d="M0 600Q200 590 380 560Q560 535 720 520" fill="none" stroke="#b4500f" stroke-width="3" stroke-dasharray="8 7" opacity=".7"/>
-  <text x="18" y="590" fill="#b4500f" font-family="DM Sans,sans-serif" font-weight="700" font-size="14">← São Luís · 255 km</text>
-  <path d="M120 470Q90 480 60 470" fill="none" stroke="#b4500f" stroke-width="3" stroke-dasharray="8 7" opacity=".5"/>
-  <g transform="translate(748 150)"><rect x="-4" y="-34" width="8" height="30" fill="#fff"/><rect x="-4" y="-26" width="8" height="6" fill="#d9483b"/><rect x="-4" y="-14" width="8" height="6" fill="#d9483b"/><path d="M-6 -34h12l-6 -8z" fill="#0e3557"/></g>
-</svg><button type="button" class="mpin home" data-p="barreirinhas" aria-pressed="false" style="left:72%;top:80%"><i></i><span>Barreirinhas</span></button><button type="button" class="mpin" data-p="lagoaAzul" aria-pressed="false" style="left:56%;top:64%"><i></i><span>Lagoa Azul</span></button><button type="button" class="mpin" data-p="lagoaBonita" aria-pressed="false" style="left:43%;top:55%"><i></i><span>Lagoa Bonita</span></button><button type="button" class="mpin" data-p="vassouras" aria-pressed="false" style="left:72.5%;top:49%"><i></i><span>Vassouras</span></button><button type="button" class="mpin" data-p="mandacaru" aria-pressed="false" style="left:74.8%;top:26%"><i></i><span>Mandacaru</span></button><button type="button" class="mpin" data-p="atins" aria-pressed="false" style="left:69%;top:22%"><i></i><span>Atins</span></button><button type="button" class="mpin" data-p="cabure" aria-pressed="false" style="left:84%;top:21%"><i></i><span>Caburé</span></button><button type="button" class="mpin" data-p="santoAmaro" aria-pressed="false" style="left:12%;top:74%"><i></i><span>Santo Amaro</span></button></div>
-        <div class="place-chips" id="placeChips" role="group" aria-label="Places on the map"></div>
-        <p class="map-note">Illustrative map, not to scale.</p>
-      </div>
-      <div class="place reveal" id="place" aria-live="polite"></div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ ROTEIROS ============ -->
-<section class="sec" id="roteiros" style="padding-top:0">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <p class="kicker" aria-hidden="true"><b>05</b><i></i><span>Itineraries</span></p>
-      <h2 data-scrub>Ready-made itineraries</h2>
-      <p data-scrub>Suggestions to make the most of your days. Pick one and your request is ready: just add your dates.</p>
-    </div>
-    <div class="rot-grid" id="rots"><article class="rot reveal in"><div class="n">2<small>nights</small></div><h3>The essentials</h3>
-  <ol><li><b>Day 1</b>Arrive by transfer from São Luís, Lagoa Bonita in the afternoon with sunset.</li><li><b>Day 2</b>Preguiças River by boat: Vassouras, Mandacaru and Caburé.</li><li><b>Day 3</b>Free morning and back to São Luís.</li></ol><button type="button" class="btn btn-navy" data-r="0">Use this itinerary</button></article><article class="rot reveal in"><div class="n">3<small>nights</small></div><h3>The classic</h3>
-  <ol><li><b>Day 1</b>Arrive by transfer, evening by the river.</li><li><b>Day 2</b>Lagoa Azul in the morning, Lagoa Bonita in the afternoon.</li><li><b>Day 3</b>Preguiças River by boat to Caburé.</li><li><b>Day 4</b>Back to São Luís.</li></ol><button type="button" class="btn btn-navy" data-r="1">Use this itinerary</button></article><article class="rot reveal in"><div class="n">4<small>nights</small></div><h3>Complete</h3>
-  <ol><li><b>Day 1</b>Arrive by transfer.</li><li><b>Day 2</b>Lagoa Azul and Lagoa Bonita.</li><li><b>Day 3</b>Preguiças River by boat.</li><li><b>Day 4</b>Atins by ATV over dunes and beach.</li><li><b>Day 5</b>Back to São Luís.</li></ol><button type="button" class="btn btn-navy" data-r="2">Use this itinerary</button></article></div>
-    <div class="pack reveal">
-      <h3>What to bring on tours</h3>
-      <ul id="pack"><li>Sunscreen and a hat</li><li>Water and snacks (nothing for sale at Lagoa Azul)</li><li>Swimwear and a towel</li><li>Flip-flops or sandals</li><li>Dry bag for your phone</li><li>Cash or Pix for lunch in Caburé</li></ul>
-    </div>
-  </div>
-</section>
-
-<!-- ============ QUANDO IR ============ -->
-<section class="sec" id="quando" style="padding-top:0">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <p class="kicker" aria-hidden="true"><b>06</b><i></i><span>When to go</span></p>
-      <h2>When are the lagoons full?</h2>
-      <p>The Lençóis lagoons fill up with the rain at the start of the year. Levels change from year to year, so use this chart as a guide and check with us closer to your trip.</p>
-    </div>
-    <div class="season reveal">
-      <ul class="months" aria-label="Lagoon levels throughout the year">
-        <li><span class="vh">January: low lagoons</span><div class="bar l1"></div><span>Jan</span></li>
-        <li><span class="vh">February: starting to fill</span><div class="bar l2"></div><span>Feb</span></li>
-        <li><span class="vh">March: starting to fill</span><div class="bar l2"></div><span>Mar</span></li>
-        <li><span class="vh">April: filling up</span><div class="bar l2"></div><span>Apr</span></li>
-        <li><span class="vh">May: almost full</span><div class="bar l3"></div><span>May</span></li>
-        <li class="peak"><span class="vh">June: full</span><div class="bar l4"></div><span>Jun</span></li>
-        <li class="peak"><span class="vh">July: full</span><div class="bar l4"></div><span>Jul</span></li>
-        <li class="peak"><span class="vh">August: full</span><div class="bar l4"></div><span>Aug</span></li>
-        <li class="peak"><span class="vh">September: full</span><div class="bar l4"></div><span>Sep</span></li>
-        <li><span class="vh">October: dropping</span><div class="bar l3"></div><span>Oct</span></li>
-        <li><span class="vh">November: dropping</span><div class="bar l2"></div><span>Nov</span></li>
-        <li><span class="vh">December: low lagoons</span><div class="bar l1"></div><span>Dec</span></li>
-      </ul>
-      <div class="legend" aria-hidden="true">
-        <span><i style="background:var(--ocean)"></i>Full lagoons</span>
-        <span><i style="background:#6cc3d3"></i>Filling or dropping</span>
-        <span><i style="background:#e7d6b5"></i>Low lagoons</span>
-      </div>
-      <div class="season-tip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span>Outside lagoon season, Atins, the Preguiças River and the ATV tour are beautiful all year round.</span></div>
-    </div>
-  </div>
-</section>
-
 <!-- ============ EXPERIÊNCIA (rolagem fixa) ============ -->
-<section class="xf" id="experiencia" aria-label="Your trip in three moments">
+<section class="xf" id="experiencia" aria-label="Everything in one place, in three moments">
 <div class="xf-pin">
   <div class="xf-top">
-    <p class="xf-pill"><i aria-hidden="true"></i>Your trip in 3 moments</p>
-    <div class="xf-social"><span class="xf-sl"><i aria-hidden="true"></i>Talk to us</span><a href="https://www.instagram.com/_pousadacenter/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a><a href="https://wa.me/5598984754221" class="js-wa" data-msg="Hi! I found Lençóis Center Turismo on your website." aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.2 1.4 2.5 1.5.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.1.1.7-.1 1.3Z"/></svg></a></div>
+    <p class="xf-pill"><i aria-hidden="true"></i>Everything in one place, in 3 moments</p>
+    <div class="xf-social"><span class="xf-sl"><i aria-hidden="true"></i>Talk directly to the owner</span><a href="https://www.instagram.com/_pousadacenter/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a><a href="https://wa.me/5598984754221" class="js-wa" data-msg="Hi! I found Lençóis Center Turismo on your website." aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.2 1.4 2.5 1.5.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.1.1.7-.1 1.3Z"/></svg></a></div>
   </div>
   <div class="xf-rail" aria-hidden="true"><i></i><span><b></b></span><i></i></div>
   <div class="xf-grid">
     <div class="xf-txt">
-      <div class="xf-steps"><div class="xs on" data-i="0"><h2 class="xf-h">Arrive stress-free</h2><p class="xf-lead">Private transfer · Door to door</p><p class="xf-sub">Our private transfer picks you up in São Luís and drops you at our door. No buses, no connections.</p><a href="#transfer" class="xf-cta">See transfers <span aria-hidden="true">→</span></a></div><div class="xs" data-i="1" aria-hidden="true"><h2 class="xf-h">Rest</h2><p class="xf-lead">In downtown Barreirinhas</p><p class="xf-sub">A clean, comfortable room in downtown Barreirinhas to recharge between tours.</p><a href="#hospedagem" class="xf-cta" tabindex="-1">See rooms <span aria-hidden="true">→</span></a></div><div class="xs" data-i="2" aria-hidden="true"><h2 class="xf-h">Live the Lençóis</h2><p class="xf-lead">Tours organized by us</p><p class="xf-sub">Dunes, lagoons, Atins and the Preguiças River. We organize the tours so you can just enjoy.</p><a href="#passeios" class="xf-cta" tabindex="-1">See tours <span aria-hidden="true">→</span></a></div></div>
+      <div class="xf-steps"><div class="xs on" data-i="0"><h2 class="xf-h">Arrive stress-free</h2><p class="xf-lead">Transfer from São Luís · Door to door</p><p class="xf-sub">Our private transfer picks you up in São Luís and drops you at our door. No buses, no connections.</p><a href="#transfer" class="xf-cta">See transfers <span aria-hidden="true">→</span></a></div><div class="xs" data-i="1" aria-hidden="true"><h2 class="xf-h">Rest</h2><p class="xf-lead">Downtown Barreirinhas · Wi-Fi and breakfast</p><p class="xf-sub">A clean, comfortable room in downtown Barreirinhas to recharge between tours.</p><a href="#hospedagem" class="xf-cta" tabindex="-1">See rooms <span aria-hidden="true">→</span></a></div><div class="xs" data-i="2" aria-hidden="true"><h2 class="xf-h">Live the Lençóis</h2><p class="xf-lead">Tours from Barreirinhas</p><p class="xf-sub">Dunes, lagoons, Atins and the Preguiças River. We organize the tours so you can just enjoy.</p><a href="#passeios" class="xf-cta" tabindex="-1">See tours <span aria-hidden="true">→</span></a></div></div>
       <div class="xf-foot">
         <div class="xf-count" aria-hidden="true"><span><b id="xfI">01</b><em>/</em><u>03</u></span><i><s id="xfBar"></s></i></div>
       </div>
@@ -2447,7 +2264,7 @@ section{content-visibility:visible}
 <section class="sec transfer" id="transfer">
   <div class="wrap">
     <div class="sec-head reveal">
-      <p class="kicker" aria-hidden="true"><b>07</b><i></i><span>Transfer</span></p>
+      <p class="kicker" aria-hidden="true"><b>04</b><i></i><span>Transfer</span></p>
       <h2>Getting here & transfers</h2>
       <p>Most visitors fly into São Luís. From there it's about 255 km by road to Barreirinhas. We also run routes to Atins, Santo Amaro and Jericoacoara.</p>
     </div>
@@ -2504,7 +2321,7 @@ section{content-visibility:visible}
   <div class="wrap b-grid">
     <div class="reveal">
       <div class="sec-head" style="margin-bottom:28px">
-        <p class="kicker" aria-hidden="true"><b>08</b><i></i><span>Booking</span></p>
+        <p class="kicker" aria-hidden="true"><b>05</b><i></i><span>Booking</span></p>
       <h2>Plan your trip</h2>
         <p>Choose your dates, tours and whether you need a transfer. We receive everything neatly on WhatsApp and reply with a full quote.</p>
       </div>
@@ -2557,6 +2374,95 @@ section{content-visibility:visible}
 </section>
 
 <!-- ============ GALERIA ============ -->
+<!-- ============ MAPA ============ -->
+<section class="sec" id="mapa" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="kicker" aria-hidden="true"><b>08</b><i></i><span>Map</span></p>
+      <h2>Tour map</h2>
+      <p>Tap the pins to see what each place is like, how long it takes and which tour goes there.</p>
+    </div>
+    <div class="mapwrap">
+      <div>
+        <div class="map-ill reveal"><svg viewBox="0 0 1000 620" role="img" aria-label="Illustrated map of the Lençóis Maranhenses region">
+  <rect width="1000" height="620" fill="#3fb5c9"/>
+  <path d="M0 0H1000V118Q900 136 800 120Q760 112 740 128Q700 150 640 136Q520 112 400 140Q260 170 120 150Q60 142 0 160Z" fill="#1f6f99"/>
+  <g stroke="#fff" stroke-opacity=".35" stroke-width="2" fill="none"><path d="M60 60q20-8 40 0t40 0"/><path d="M420 50q20-8 40 0t40 0"/><path d="M860 40q20-8 40 0t40 0"/><path d="M250 95q20-8 40 0t40 0"/></g>
+  <text x="500" y="72" text-anchor="middle" fill="#fff" fill-opacity=".85" font-family="Fraunces,serif" font-size="22" font-style="italic">Atlantic Ocean</text>
+  <path d="M0 160Q60 142 120 150Q260 170 400 140Q520 112 640 136Q700 150 740 128Q760 112 800 120Q900 136 1000 118V620H0Z" fill="#f6ead3"/>
+  <path d="M40 190Q220 170 400 180Q560 175 690 200Q700 330 640 470Q420 520 220 500Q80 480 40 420Z" fill="#fbf3e2"/>
+  <g fill="#e9cf9e" opacity=".9"><path d="M60 250q60-30 120 0q-60 14-120 0Z"/><path d="M230 220q70-30 140 0q-70 16-140 0Z"/><path d="M420 240q60-28 120 0q-60 14-120 0Z"/><path d="M120 340q70-32 140 0q-70 16-140 0Z"/><path d="M320 380q60-28 120 0q-60 14-120 0Z"/><path d="M520 320q50-24 100 0q-50 12-100 0Z"/><path d="M200 440q60-26 120 0q-60 12-120 0Z"/><path d="M460 450q50-24 100 0q-50 12-100 0Z"/></g>
+  <g fill="#3fb5c9"><ellipse cx="160" cy="290" rx="34" ry="12"/><ellipse cx="300" cy="300" rx="26" ry="10"/><ellipse cx="430" cy="350" rx="40" ry="14"/><ellipse cx="470" cy="305" rx="18" ry="8"/><ellipse cx="380" cy="420" rx="24" ry="9"/><ellipse cx="560" cy="410" rx="34" ry="12"/><ellipse cx="600" cy="380" rx="16" ry="7"/><ellipse cx="250" cy="400" rx="30" ry="11"/><ellipse cx="520" cy="250" rx="22" ry="8"/><ellipse cx="110" cy="400" rx="22" ry="8"/></g>
+  <text x="330" y="232" text-anchor="middle" fill="#b4500f" font-family="Fraunces,serif" font-size="20" font-style="italic">Lençóis National Park</text>
+  <path d="M720 600Q700 540 735 480Q770 420 720 370Q680 320 715 260Q745 210 760 170Q768 140 775 118" fill="none" stroke="#1f6f99" stroke-width="16" stroke-linecap="round"/>
+  <path d="M720 600Q700 540 735 480Q770 420 720 370Q680 320 715 260Q745 210 760 170Q768 140 775 118" fill="none" stroke="#3fb5c9" stroke-width="9" stroke-linecap="round"/>
+  <text x="800" y="400" fill="#1f6f99" font-family="Fraunces,serif" font-size="16" font-style="italic" transform="rotate(68 800 400)">Preguiças River</text>
+  <g fill="#e9cf9e"><path d="M790 250q40-20 80 0q-40 10-80 0Z"/><path d="M800 290q30-16 60 0q-30 8-60 0Z"/></g>
+  <path d="M0 600Q200 590 380 560Q560 535 720 520" fill="none" stroke="#b4500f" stroke-width="3" stroke-dasharray="8 7" opacity=".7"/>
+  <text x="18" y="590" fill="#b4500f" font-family="DM Sans,sans-serif" font-weight="700" font-size="14">← São Luís · 255 km</text>
+  <path d="M120 470Q90 480 60 470" fill="none" stroke="#b4500f" stroke-width="3" stroke-dasharray="8 7" opacity=".5"/>
+  <g transform="translate(748 150)"><rect x="-4" y="-34" width="8" height="30" fill="#fff"/><rect x="-4" y="-26" width="8" height="6" fill="#d9483b"/><rect x="-4" y="-14" width="8" height="6" fill="#d9483b"/><path d="M-6 -34h12l-6 -8z" fill="#0e3557"/></g>
+</svg><button type="button" class="mpin home" data-p="barreirinhas" aria-pressed="false" style="left:72%;top:80%"><i></i><span>Barreirinhas</span></button><button type="button" class="mpin" data-p="lagoaAzul" aria-pressed="false" style="left:56%;top:64%"><i></i><span>Lagoa Azul</span></button><button type="button" class="mpin" data-p="lagoaBonita" aria-pressed="false" style="left:43%;top:55%"><i></i><span>Lagoa Bonita</span></button><button type="button" class="mpin" data-p="vassouras" aria-pressed="false" style="left:72.5%;top:49%"><i></i><span>Vassouras</span></button><button type="button" class="mpin" data-p="mandacaru" aria-pressed="false" style="left:74.8%;top:26%"><i></i><span>Mandacaru</span></button><button type="button" class="mpin" data-p="atins" aria-pressed="false" style="left:69%;top:22%"><i></i><span>Atins</span></button><button type="button" class="mpin" data-p="cabure" aria-pressed="false" style="left:84%;top:21%"><i></i><span>Caburé</span></button><button type="button" class="mpin" data-p="santoAmaro" aria-pressed="false" style="left:12%;top:74%"><i></i><span>Santo Amaro</span></button></div>
+        <div class="place-chips" id="placeChips" role="group" aria-label="Places on the map"></div>
+        <p class="map-note">Illustrative map, not to scale.</p>
+      </div>
+      <div class="place reveal" id="place" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ROTEIROS ============ -->
+<section class="sec" id="roteiros" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="kicker" aria-hidden="true"><b>06</b><i></i><span>Itineraries</span></p>
+      <h2 data-scrub>Ready-made itineraries</h2>
+      <p data-scrub>Suggestions to make the most of your days. Pick one and your request is ready: just add your dates.</p>
+    </div>
+    <div class="rot-grid" id="rots"><article class="rot reveal in"><div class="n">2<small>nights</small></div><h3>The essentials</h3>
+  <ol><li><b>Day 1</b>Arrive by transfer from São Luís, Lagoa Bonita in the afternoon with sunset.</li><li><b>Day 2</b>Preguiças River by boat: Vassouras, Mandacaru and Caburé.</li><li><b>Day 3</b>Free morning and back to São Luís.</li></ol><button type="button" class="btn btn-navy" data-r="0">Use this itinerary</button></article><article class="rot reveal in"><div class="n">3<small>nights</small></div><h3>The classic</h3>
+  <ol><li><b>Day 1</b>Arrive by transfer, evening by the river.</li><li><b>Day 2</b>Lagoa Azul in the morning, Lagoa Bonita in the afternoon.</li><li><b>Day 3</b>Preguiças River by boat to Caburé.</li><li><b>Day 4</b>Back to São Luís.</li></ol><button type="button" class="btn btn-navy" data-r="1">Use this itinerary</button></article><article class="rot reveal in"><div class="n">4<small>nights</small></div><h3>Complete</h3>
+  <ol><li><b>Day 1</b>Arrive by transfer.</li><li><b>Day 2</b>Lagoa Azul and Lagoa Bonita.</li><li><b>Day 3</b>Preguiças River by boat.</li><li><b>Day 4</b>Atins by ATV over dunes and beach.</li><li><b>Day 5</b>Back to São Luís.</li></ol><button type="button" class="btn btn-navy" data-r="2">Use this itinerary</button></article></div>
+    <div class="pack reveal">
+      <h3>What to bring on tours</h3>
+      <ul id="pack"><li>Sunscreen and a hat</li><li>Water and snacks (nothing for sale at Lagoa Azul)</li><li>Swimwear and a towel</li><li>Flip-flops or sandals</li><li>Dry bag for your phone</li><li>Cash or Pix for lunch in Caburé</li></ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ QUANDO IR ============ -->
+<section class="sec" id="quando" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="kicker" aria-hidden="true"><b>07</b><i></i><span>When to go</span></p>
+      <h2>When are the lagoons full?</h2>
+      <p>The Lençóis lagoons fill up with the rain at the start of the year. Levels change from year to year, so use this chart as a guide and check with us closer to your trip.</p>
+    </div>
+    <div class="season reveal">
+      <ul class="months" aria-label="Lagoon levels throughout the year">
+        <li><span class="vh">January: low lagoons</span><div class="bar l1"></div><span>Jan</span></li>
+        <li><span class="vh">February: starting to fill</span><div class="bar l2"></div><span>Feb</span></li>
+        <li><span class="vh">March: starting to fill</span><div class="bar l2"></div><span>Mar</span></li>
+        <li><span class="vh">April: filling up</span><div class="bar l2"></div><span>Apr</span></li>
+        <li><span class="vh">May: almost full</span><div class="bar l3"></div><span>May</span></li>
+        <li class="peak"><span class="vh">June: full</span><div class="bar l4"></div><span>Jun</span></li>
+        <li class="peak"><span class="vh">July: full</span><div class="bar l4"></div><span>Jul</span></li>
+        <li class="peak"><span class="vh">August: full</span><div class="bar l4"></div><span>Aug</span></li>
+        <li class="peak"><span class="vh">September: full</span><div class="bar l4"></div><span>Sep</span></li>
+        <li><span class="vh">October: dropping</span><div class="bar l3"></div><span>Oct</span></li>
+        <li><span class="vh">November: dropping</span><div class="bar l2"></div><span>Nov</span></li>
+        <li><span class="vh">December: low lagoons</span><div class="bar l1"></div><span>Dec</span></li>
+      </ul>
+      <div class="legend" aria-hidden="true">
+        <span><i style="background:var(--ocean)"></i>Full lagoons</span>
+        <span><i style="background:#6cc3d3"></i>Filling or dropping</span>
+        <span><i style="background:#e7d6b5"></i>Low lagoons</span>
+      </div>
+      <div class="season-tip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span>Outside lagoon season, Atins, the Preguiças River and the ATV tour are beautiful all year round.</span></div>
+    </div>
+  </div>
+</section>
+
 <section class="gteaser" aria-labelledby="gtT">
   <div class="wrap gt-head reveal">
     <p class="gt-k"><i aria-hidden="true"></i>12 real photos</p>
@@ -2615,7 +2521,6 @@ section{content-visibility:visible}
 </section>
 
 <!-- ============ CTA ============ -->
-<div class="mq mq-b" aria-hidden="true"><div class="mq-t"><span>Tours</span><i>✦</i><span>Stay</span><i>✦</i><span>Transfer</span><i>✦</i><span>Barreirinhas</span><i>✦</i><span>Lençóis Maranhenses</span><i>✦</i><span>Tours</span><i>✦</i><span>Stay</span><i>✦</i><span>Transfer</span><i>✦</i><span>Barreirinhas</span><i>✦</i><span>Lençóis Maranhenses</span><i>✦</i><span>Tours</span><i>✦</i><span>Stay</span><i>✦</i><span>Transfer</span><i>✦</i><span>Barreirinhas</span><i>✦</i><span>Lençóis Maranhenses</span><i>✦</i></div></div>
 
 <section>
   <div class="wrap">
@@ -3371,50 +3276,6 @@ idle(()=>{
 })();
 });
 
-/* ===== The Luminous Journey (vivo) ===== */
-idle(()=>{
-(()=>{
-  const sec=document.querySelector('.lj');if(!sec)return;
-  const stage=sec.querySelector('.lj-stage'),lis=[...sec.querySelectorAll('.lj-pts li')];
-  const H={svg:sec.querySelector('.lj-h'),at:[.15,.39,.64,.88],axis:'x',vw:1440,vh:300},V={svg:sec.querySelector('.lj-v'),at:[.14,.38,.62,.86],axis:'y',vw:200,vh:1000};
-  [H,V].forEach(o=>{o.paths=[...o.svg.querySelectorAll('path')];o.core=o.svg.querySelector('.lj-core');o.base=o.core.getAttribute('d');o.runs=[o.svg.querySelector('.lj-run')];
-    // mais dois brilhos correndo
-    for(let k=0;k<2;k++){const r=o.runs[0].cloneNode();o.svg.appendChild(r);o.runs.push(r)}});
-  lis.forEach((li,i)=>li.style.setProperty('--hd',(i*.45)+'s'));
-  const cur=()=>getComputedStyle(H.svg).display!=='none'?H:V;
-  const nums=d=>d.match(/-?\d+(\.\d+)?/g).map(Number);
-  H.n0=nums(H.base);V.n0=nums(V.base);
-  const build=(o,t,amp)=>{let k=0;return o.base.replace(/-?\d+(\.\d+)?/g,()=>{const v=o.n0[k],isY=(o.axis==='x')?(k%2===1):(k%2===0),ph=k*.9;k++;
-      return isY?(v+Math.sin(t*1.1+ph)*amp).toFixed(1):v})};
-  const lenAt=(o,f)=>{const p=o.core,L=p.getTotalLength(),tg=(o.axis==='x'?o.vw:o.vh)*f;let lo=0,hi=L;for(let k=0;k<26;k++){const m=(lo+hi)/2,pt=p.getPointAtLength(m);(o.axis==='x'?pt.x:pt.y)<tg?lo=m:hi=m}return lo};
-  let L=1,lens=[],prog=0;
-  const place=()=>{const o=cur(),r=o.svg.getBoundingClientRect(),sr=stage.getBoundingClientRect();L=o.core.getTotalLength();lens=o.at.map(f=>lenAt(o,f));
-    lis.forEach((li,i)=>{const pt=o.core.getPointAtLength(lens[i]),x=r.left-sr.left+pt.x/o.vw*r.width;li.style.left=x+'px';li.style.top=(r.top-sr.top+pt.y/o.vh*r.height)+'px';
-      const tg=li.querySelector('.lj-tag');if(o===H){tg.style.marginLeft='0px';const tw=tg.offsetWidth,sw=stage.clientWidth,m=12;let d=0;if(x-tw/2<m)d=m-(x-tw/2);if(x+tw/2>sw-m)d=(sw-m)-(x+tw/2);tg.style.marginLeft=d+'px';tg.style.setProperty('--cx',(-d)+'px')}else tg.style.marginLeft=''})};
-  const draw=p=>{const o=cur();o.paths.forEach(pa=>{if(pa.classList.contains('lj-run'))return;pa.style.strokeDasharray=L;pa.style.strokeDashoffset=(L*(1-p)).toFixed(1)});
-    lis.forEach((li,i)=>li.classList.toggle('lit',p*L>=lens[i]-2));sec.classList.toggle('flow',p>.985)};
-  if(RM){place();draw(1);return}
-  // progresso ligado à rolagem: desenha descendo, apaga subindo
-  const progOf=()=>{const r=stage.getBoundingClientRect(),vh=innerHeight;return Math.min(1,Math.max(0,(vh*.9-r.top)/(vh*.5)))};
-  // poeira de luz no fundo
-  const cv=sec.querySelector('.lj-dust'),cx=cv.getContext('2d');let dots=[],dpr=1;
-  const sizeCv=()=>{dpr=Math.min(2,devicePixelRatio||1);cv.width=sec.clientWidth*dpr;cv.height=sec.clientHeight*dpr;const n=innerWidth<=760?26:54;
-    dots=Array.from({length:n},()=>({x:Math.random(),y:Math.random(),r:.4+Math.random()*1.6,s:.15+Math.random()*.5,a:.15+Math.random()*.5,ph:Math.random()*6.28}))};
-  const dust=t=>{const w=cv.width,h=cv.height;cx.clearRect(0,0,w,h);dots.forEach(d=>{d.y-=d.s*.00025;d.x+=Math.sin(t*.0003+d.ph)*.00012;if(d.y<-.02){d.y=1.02;d.x=Math.random()}
-      const al=d.a*(.6+.4*Math.sin(t*.002+d.ph));cx.beginPath();cx.arc(d.x*w,d.y*h,d.r*dpr,0,6.283);cx.fillStyle=`rgba(255,214,150,${al.toFixed(3)})`;cx.fill()})};
-  // brilhos correndo em velocidades diferentes
-  const runSpeeds=[9000,13000,17000],runOff=[0,.37,.71];
-  let vis=false,raf=0,last=0;
-  const loop=t=>{raf=0;if(!vis)return;const o=cur(),wave=innerWidth>760;
-    if(wave&&t-last>33){last=t;const d=build(o,t/1000,6);o.paths.forEach(pa=>pa.setAttribute('d',d));place();}
-    prog=progOf();draw(prog);
-    o.runs.forEach((r,k)=>{r.style.strokeDasharray=`60 ${L}`;const f=((t/runSpeeds[k])+runOff[k])%1;r.style.strokeDashoffset=(60-f*(L+60)).toFixed(1)});
-    dust(t);raf=requestAnimationFrame(loop)};
-  const io=new IntersectionObserver(e=>{vis=e[0].isIntersecting;if(vis&&!raf)raf=requestAnimationFrame(loop)},{rootMargin:'100px'});io.observe(sec);
-  sizeCv();place();draw(progOf());let lw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==lw){lw=innerWidth;sizeCv();place()}});
-})();
-});
-
 /* ===== galeria em colagem 3D ===== */
 idle(()=>{
 (()=>{
@@ -3501,8 +3362,9 @@ idle(()=>{
   P.add.addEventListener('click',()=>{const tr=tourOf(P.add.dataset.k),ad=tr&&tr.querySelector('button.add');if(ad){ad.click();P.add.setAttribute('aria-pressed',ad.getAttribute('aria-pressed'))}});
   const snap=v=>Math.round((scrollA+v)/step)*step-scrollA;
   const loop=()=>{raf=0;if(!vis)return;
-    const idle=!RM&&!dragging&&!hover&&performance.now()-lastI>3500;
+    const idle=!RM&&!dragging&&performance.now()-lastI>2200;
     if(idle)tgt-=.05;
+    scrollA+=(sTgt-scrollA)*.1;
     if(!dragging)ang+=(tgt-ang)*.09;
     paint();raf=requestAnimationFrame(loop)};
   const kick=()=>{if(!raf&&vis)raf=requestAnimationFrame(loop)};
@@ -3510,12 +3372,10 @@ idle(()=>{
   // rolagem presa: 3 roladas giram 3 passeios, depois segue a página e o giro automático volta
   const bars=[...sec.querySelectorAll('.ring-steps i')];
   const pinx=()=>{const fine=matchMedia('(pointer:fine)').matches;const px=fine?Math.max(130,Math.round(innerHeight*.16)):Math.round(innerHeight*.34);sec.style.setProperty('--pinx',(px*3)+'px');return px*3};
-  let PX=RM?0:pinx(),sp=0;
+  let PX=RM?0:pinx(),sp=0,sTgt=0;
   const onScroll=()=>{if(RM)return;const r=sec.getBoundingClientRect();if(r.bottom<-200||r.top>innerHeight+200)return;
-    const p=Math.min(1,Math.max(0,-r.top/PX)),f=p*3,i=Math.min(2,Math.floor(f)),fr=f-i,e=p>=1?1:(fr<.15?0:fr>.85?1:(t=>t*t*(3-2*t))((fr-.15)/.7));
-    const s=(p>=1?3:i+e);bars.forEach((b,k)=>b.style.setProperty('--f',Math.min(1,Math.max(0,s-k)).toFixed(3)));
-    sec.classList.toggle('done',p>=1);
-    if(p>0&&p<1)lastI=performance.now();sp=s;scrollA=-s*step;kick()};
+    const p=Math.min(1,Math.max(0,-r.top/PX)),s=p*3;bars.forEach((b,k)=>b.style.setProperty('--f',Math.min(1,Math.max(0,s-k)).toFixed(3)));
+    sec.classList.toggle('done',p>=1);sp=s;sTgt=-s*step;kick()};
   addEventListener('scroll',onScroll,{passive:true});
   stage.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')hover=true});stage.addEventListener('pointerleave',()=>{hover=false});
   stage.addEventListener('pointerdown',e=>{dragging=true;moved=0;lx=e.clientX;vel=0;stage.classList.add('drag');lastI=performance.now()});
@@ -3667,7 +3527,7 @@ idle(()=>{
   let lastY=scrollY,vel=0,x=0,on=new Set(),raf=0;const W=new Map();
   const meas=()=>mqs.forEach(m=>W.set(m,m.firstElementChild.scrollWidth/3));meas();addEventListener('resize',meas);
   const loop=()=>{raf=0;if(!on.size)return;const y=scrollY,dy=y-lastY;lastY=y;vel+=(dy-vel)*.12;x-=.5+Math.abs(vel)*.35*(dy>=0?1:-1);
-    on.forEach(m=>{const t=m.firstElementChild,w=W.get(m)||1,dir=m.classList.contains('mq-b')?-1:1;let xx=((x*dir)%w+w)%w;
+    on.forEach(m=>{const t=m.firstElementChild,w=W.get(m)||1,dir=1;let xx=((x*dir)%w+w)%w;
       t.style.transform=`translate3d(${(-xx).toFixed(1)}px,0,0) skewX(${Math.max(-10,Math.min(10,-vel*.25)).toFixed(2)}deg)`});
     raf=requestAnimationFrame(loop)};
   const io=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?on.add(e.target):on.delete(e.target));if(on.size&&!raf){lastY=scrollY;raf=requestAnimationFrame(loop)}},{rootMargin:'100px'});mqs.forEach(m=>io.observe(m));
