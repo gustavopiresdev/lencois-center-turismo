@@ -3199,10 +3199,10 @@ window.bumpSum=function bumpSum(s,tot){
   const stage=rv.querySelector('.rv-stage'),mask=rv.querySelector('.rv-mask'),name=rv.querySelector('.rv-name'),
     slides=rv.querySelector('.slides'),shadeEl=rv.querySelector('.shade'),hc=rv.querySelector('.hero-content'),top_=rv.querySelector('.rv-top'),hint=rv.querySelector('.rv-hint'),root=document.documentElement;
   // letras separadas para o movimento em cascata
-  // linhas do nome: 2 no computador, 3 em telas verticais (LENÇÓIS / MARA- / NHENSES)
+  // linhas do nome: 2 no computador, 2 linhas também em telas verticais (sem hifenizar)
   let lines=[],ALL=[],Hel=null,mode='';
   const build=()=>{const m=innerWidth<=760||innerHeight>innerWidth*1.25?'v':'h';if(m===mode)return false;mode=m;
-    name.textContent='';const words=m==='v'?['LENÇÓIS','MARA-','NHENSES']:['LENÇÓIS','MARANHENSES'];
+    name.textContent='';const words=['LENÇÓIS','MARANHENSES'];
     lines=words.map((w,k)=>{const l=document.createElement('span');l.className='rv-l rv-l'+(k+1);[...w].forEach(ch=>{const i=document.createElement('i');i.textContent=ch;l.append(i)});name.append(l);return l});
     name.classList.toggle('v',m==='v');ALL=lines.flatMap(l=>[...l.children]);Hel=ALL.find(i=>i.textContent==='H');return true};
   const dim=document.createElement('div');dim.className='rv-dim';mask.before(dim);const read=document.createElement('div');read.className='rv-read';mask.after(read);
