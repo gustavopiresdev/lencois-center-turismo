@@ -3453,7 +3453,7 @@ idle(()=>{
 
 /* ===== serpentina subindo (fotos dos clientes) ===== */
 idle(()=>{
-document.querySelectorAll('.snake-sec').forEach(sec=>{
+document.querySelectorAll('.snake-sec').forEach(sec=>window.__near(sec,()=>{
   const st=sec.querySelector('.snake-stage');if(!st)return;const RATIO=+st.dataset.ratio||.68,MODE=st.dataset.mode||'tours';
   const phs=[...st.querySelectorAll('.sn-ph')],infos=[...st.querySelectorAll('.sn-info')],N=phs.length;
   const pg=st.querySelectorAll('.sn-line path'),I=sec.querySelector('.sn-count b'),bar=sec.querySelector('.sn-count em');
@@ -3498,7 +3498,7 @@ document.querySelectorAll('.snake-sec').forEach(sec=>{
   size();cur=tgt=target();paint();let lw=innerWidth;
   addEventListener('resize',()=>{if(innerWidth!==lw||Math.abs(st.clientHeight-H)>120){lw=innerWidth;size();paint()}});
   if(document.fonts)document.fonts.ready.then(paint);
-});
+},'150% 0px'));
 });
 
 /* ===== A casa: arcos com parallax suave ===== */
@@ -3512,7 +3512,7 @@ idle(()=>{
 });
 
 /* ===== THE ROSE EXPERIENCE: mistério → desabrochar → surpresa → convite ===== */
-idle(()=>{
+idle(()=>window.__near(document.getElementById('adois'),()=>{
 (()=>{
   const sec=document.getElementById('adois');if(!sec)return;
   const rose=document.getElementById('rxRose'),frames=[...rose.querySelectorAll('.rx-frames img')],pts=[...rose.querySelectorAll('.rx-pt')],
@@ -3570,7 +3570,7 @@ idle(()=>{
   new IntersectionObserver(es=>{if(es[0].isIntersecting){frames.concat(pts.map(q=>q.querySelector('img'))).forEach(im=>{if(im.decode)im.decode().catch(()=>{})})}},{rootMargin:'800px'}).observe(sec);
   size();tgt=sp=target();draw(sp);
 })();
-});
+},'150% 0px'));
 
 /* ===== faixas de lugares que andam com a rolagem ===== */
 idle(()=>{
@@ -3599,7 +3599,7 @@ idle(()=>{
 });
 
 /* ===== três momentos: pilha de fotos para puxar ===== */
-idle(()=>{
+idle(()=>window.__near(document.getElementById('experiencia'),()=>{
 (()=>{
   const sec=document.getElementById('experiencia'),st=document.getElementById('xfStack');if(!st)return;
   cards0=window.__near(sec||st,()=>[...st.querySelectorAll('.xf-card img')].forEach(i=>{i.loading='eager'}));const cards=[...st.querySelectorAll('.xf-card')],N=cards.length,steps=[...sec.querySelectorAll('.xs')],dests=[...sec.querySelectorAll('.xf-dest')],
@@ -3637,7 +3637,7 @@ idle(()=>{
   lay();
   new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){st.classList.add('in');o.disconnect()}},{threshold:.2}).observe(st);
 })();
-});
+},'150% 0px'));
 
 /* ===== quartos: revelação em cortina + parallax ===== */
 idle(()=>{
