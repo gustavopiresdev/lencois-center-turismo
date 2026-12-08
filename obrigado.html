@@ -54,6 +54,8 @@ main{width:min(720px,92%);margin:-120px auto 60px;position:relative;z-index:3}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.check path{stroke-dashoffset:0}}
 :root{color-scheme:only light}
+@view-transition{navigation:auto}
+@media(prefers-reduced-motion:reduce){@view-transition{navigation:none}}
 </style>
 </head>
 <body>
