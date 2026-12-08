@@ -2,7 +2,10 @@
    LENÇÓIS CENTER TURISMO — DADOS DO SITE E DO CATÁLOGO
    Edite só este arquivo para mudar preços e itens.
    preco: número em reais (ou null = "Consulte")
-   por: 'pessoa' (multiplica pelos adultos) ou 'grupo' (valor fechado)
+   por: 'pessoa' (multiplica por adultos + crianças de 2 anos ou mais),
+        'dupla' (quadriciclo: mesmo valor para 1 ou 2 pessoas) ou 'grupo' (valor fechado)
+   Crianças: a partir de 2 anos pagam o valor cheio; menores de 2 anos não pagam.
+   Café da manhã incluso nas diárias. Preços de alta temporada: ainda não informados.
    foto: arquivo dentro da pasta fotos/
    ========================================================= */
 window.PRECOS = {
@@ -16,8 +19,11 @@ window.PRECOS = {
     'Quadriciclos': { preco: 650, por: 'dupla' },
     'Santo Amaro': { preco: 300, por: 'pessoa' }
   },
-  quartos: { 'Quarto Casal': null, 'Quarto Família': null, 'Quarto Triplo': null }, // diária
-  transfer: { ida: null, idaVolta: null }
+  quartos: { 'Quarto Casal': 220, 'Quarto Família': 500, 'Quarto Triplo': 320 }, // diária, café incluso
+  transfer: { ida: null, idaVolta: null,   // São Luís ⇄ Barreirinhas: ainda sob consulta
+    atins: { preco: 180, por: 'pessoa' }, santoAmaro: { preco: 350, por: 'pessoa' }, jeri: { preco: 900, por: 'pessoa' } },
+  personalizado: { aPartirDe: 1600 },
+  criancas: { pagaAPartirDe: 2, desconto: false }
 };
 
 window.CATALOGO = [
@@ -60,7 +66,13 @@ window.CATALOGO = [
   { id:'trVolta', cat:'transfer', chave:'idaVolta', foto:'carro-transfer.jpg',
     nome:{pt:'Transfer ida e volta',en:'Round-trip transfer',es:'Traslado ida y vuelta'},
     desc:{pt:'São Luís ⇄ Barreirinhas, carro privativo.',en:'São Luís ⇄ Barreirinhas, private car.',es:'São Luís ⇄ Barreirinhas, auto privado.'} },
-  { id:'trOutro', cat:'transfer', chave:'outros', foto:'carro-transfer.jpg',
-    nome:{pt:'Outras rotas',en:'Other routes',es:'Otras rutas'},
-    desc:{pt:'Atins, Santo Amaro, Jericoacoara.',en:'Atins, Santo Amaro, Jericoacoara.',es:'Atins, Santo Amaro, Jericoacoara.'} }
+  { id:'trAtins', cat:'transfer', chave:'atins', foto:'carro-transfer.jpg',
+    nome:{pt:'Transfer Barreirinhas → Atins',en:'Transfer Barreirinhas → Atins',es:'Traslado Barreirinhas → Atins'},
+    desc:{pt:'Valor por pessoa, saindo da sua pousada.',en:'Price per person, from your guesthouse.',es:'Precio por persona, desde tu posada.'} },
+  { id:'trSanto', cat:'transfer', chave:'santoAmaro', foto:'carro-transfer.jpg',
+    nome:{pt:'Transfer Barreirinhas → Santo Amaro',en:'Transfer Barreirinhas → Santo Amaro',es:'Traslado Barreirinhas → Santo Amaro'},
+    desc:{pt:'Valor por pessoa, saindo da sua pousada.',en:'Price per person, from your guesthouse.',es:'Precio por persona, desde tu posada.'} },
+  { id:'trJeri', cat:'transfer', chave:'jeri', foto:'carro-transfer.jpg',
+    nome:{pt:'Transfer Barreirinhas → Jericoacoara',en:'Transfer Barreirinhas → Jericoacoara',es:'Traslado Barreirinhas → Jericoacoara'},
+    desc:{pt:'Rota das Emoções. Valor por pessoa.',en:'Rota das Emoções route. Price per person.',es:'Ruta de las Emociones. Precio por persona.'} }
 ];
