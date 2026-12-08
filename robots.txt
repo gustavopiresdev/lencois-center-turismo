@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /obrigado
 
 Sitemap: https://lencoiscenter.netlify.app/sitemap.xml
