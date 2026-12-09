@@ -1969,6 +1969,71 @@ section{content-visibility:visible}
 .nav .brand img{view-transition-name:marca}
 @media(prefers-reduced-motion:reduce){.hero-art::after{animation:none}@view-transition{navigation:none}}
 .tour-kids{margin:-6px 0 22px;font-size:.9rem;color:var(--muted)}
+
+/* v61: nome gigante atrás das dunas (efeito "JAPAN") */
+.hname{position:absolute;inset:0;pointer-events:none;transform-origin:50% 45%;will-change:transform}
+.hname span{position:absolute;left:50%;top:var(--hy,30%);translate:-50% 0;font-family:'DM Sans',system-ui,sans-serif;font-weight:700;font-size:var(--hf,18vw);line-height:.74;letter-spacing:-.035em;color:#fff;white-space:nowrap;opacity:0;transition:top 1.6s cubic-bezier(.4,0,.2,1),opacity .8s ease}
+.hname.ok span{opacity:1}
+.slides.fg{visibility:hidden;transform-origin:50% 45%}
+.slides.fg.ok{visibility:visible}
+.slides.fg img{z-index:1;transition:opacity .6s ease 2s!important}
+.slides.fg img.on{z-index:2;transition:opacity 2s ease!important}
+.rv-read{background:linear-gradient(180deg,rgba(5,20,36,.42) 0%,rgba(5,20,36,0) 13%,rgba(5,20,36,0) 50%,rgba(5,20,36,.4) 100%)!important}
+.hero-art .shade{background:linear-gradient(180deg,rgba(10,39,65,.6) 0%,rgba(10,39,65,0) 16%,rgba(10,39,65,0) 50%,rgba(10,39,65,.72) 100%)!important}
+.slides.fg img{-webkit-mask:var(--m) center/cover no-repeat;mask:var(--m) center/cover no-repeat}
+.hero{align-items:flex-end}
+.hero .hero-content{padding:0 0 clamp(20px,4vh,48px)!important;max-width:880px;margin:0 auto;text-align:center}
+.hero h1{font-size:clamp(1.9rem,1.5vw + 1.3rem,3rem)!important;max-width:none!important;line-height:1.08}
+.hero p.lead{margin:10px auto 22px!important;max-width:620px}
+.hero .hero-ctas,.hero .hero-serv{justify-content:center}
+.hero-veil{background:linear-gradient(180deg,rgba(6,22,38,.28) 0%,rgba(6,22,38,0) 15%,rgba(6,22,38,0) 50%,rgba(6,22,38,.8) 100%)!important}
+@media(max-width:760px){
+  .hero h1{font-size:clamp(1.55rem,6.6vw,2rem)!important}
+  .hero p.lead{margin:6px auto 16px!important;font-size:.92rem}
+  .hero .hero-ctas{gap:10px}.hero .hero-ctas .btn{padding-top:12px;padding-bottom:12px}
+  .hero .hero-content{padding-bottom:20px!important}
+  .hero .hero-eyebrow{display:none}
+  .hero .hero-ctas{flex-direction:row!important;align-items:stretch}.hero .hero-ctas .btn{flex:1 1 0;min-width:0;font-size:.84rem;padding-left:10px;padding-right:10px;white-space:nowrap}
+  .hero .hero-serv{flex-wrap:nowrap;gap:6px}.hero .hero-serv a{font-size:.7rem!important;padding:6px 9px 6px 20px!important;white-space:nowrap}.hero .hero-serv a::before{left:8px!important}
+  .hero .hero-wa{font-size:.82rem}
+  .hero-veil{background:linear-gradient(180deg,rgba(6,22,38,.28) 0%,rgba(6,22,38,0) 15%,rgba(6,22,38,0) 50%,rgba(6,22,38,.88) 100%)!important}
+}
+
+/* v62: hero cinematográfico — foto única, 3 camadas, vinhetas e CTAs do brief */
+/* camada 1 e 3: mesma foto, mesmo tratamento de cor e mesmo zoom lento (origem na linha do horizonte = recorte sempre alinhado) */
+.hero .slides img{transition:none!important;transform:none;opacity:1!important;filter:saturate(1.14) contrast(1.08) brightness(1.03);transform-origin:50% var(--hzo,50%)!important}
+.hero .slides img.zm{animation:heroZoom 20s cubic-bezier(.33,0,.2,1) forwards}
+@keyframes heroZoom{from{transform:scale(1)}to{transform:scale(1.03)}}
+/* luz dourada no horizonte e turquesa na lagoa (soft-light não altera o branco do nome) */
+.hero-glow{position:absolute;inset:0;pointer-events:none;mix-blend-mode:soft-light;
+  background:radial-gradient(60% 34% at 58% var(--hzo,50%),rgba(255,176,72,.75),rgba(255,150,60,.25) 45%,transparent 72%),
+             radial-gradient(70% 40% at 35% 82%,rgba(0,170,180,.55),transparent 70%)}
+/* camada 2: nome monumental */
+.hname{z-index:auto}
+.hname span{font-weight:700;letter-spacing:-.04em;color:#fff;transform:translateY(35%);opacity:0!important;transition:top 1.6s cubic-bezier(.4,0,.2,1),transform 1.8s cubic-bezier(.16,1,.3,1),opacity 1.2s cubic-bezier(.16,1,.3,1)!important}
+.hero.go .hname.ok span{transform:translateY(0);opacity:1!important}
+.hname{will-change:transform}
+.hname i{font-style:normal}
+.hname.front span{color:transparent}
+.hname.front i{color:#fff;clip-path:inset(var(--cb,80%) -20% -40% -20%)}
+.hname s{display:inline-block;width:0;height:0;text-decoration:none}
+/* vinhetas: topo (menu) e base (textos) */
+.hero-art .shade{background:none!important}
+.rv-read{background:none!important}
+.hero-veil{background:linear-gradient(180deg,rgba(8,15,26,.55) 0%,rgba(8,15,26,0) 18%),linear-gradient(180deg,transparent 45%,rgba(7,14,24,.45) 65%,rgba(7,14,24,.85) 100%)!important}
+/* bloco central */
+.hero .hero-eyebrow{color:#F5B041!important;letter-spacing:.22em!important;font-size:.74rem;font-weight:700;text-transform:uppercase}
+.hero h1{color:#fff!important;text-shadow:0 4px 30px rgba(0,0,0,.4)!important;filter:none!important}
+.hero p.lead{color:rgba(255,255,255,.88)!important;max-width:34ch!important}
+.hero .btn-sun{background:linear-gradient(135deg,#F59E0B,#D97706)!important;color:#1b1206!important;border:0!important;box-shadow:0 14px 34px -12px rgba(217,119,6,.75);transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s!important}
+.hero .btn-sun:hover{box-shadow:0 20px 44px -12px rgba(245,158,11,.9),0 0 0 6px rgba(245,158,11,.16)}
+.hero .btn-ghost{background:rgba(255,255,255,.10)!important;-webkit-backdrop-filter:blur(14px)!important;backdrop-filter:blur(14px)!important;border:1px solid rgba(255,255,255,.28)!important;color:#fff!important}
+.nav .btn-sun{transition:box-shadow .35s,transform .35s}
+.nav .btn-sun:hover{box-shadow:0 0 0 5px rgba(245,158,11,.18),0 10px 28px -8px rgba(245,158,11,.85)}
+@media(max-width:760px){.hero .hero-eyebrow{display:block!important;font-size:.62rem;letter-spacing:.18em!important;margin-bottom:6px}}
+@media(min-width:761px) and (max-height:860px){.hero .hero-eyebrow{display:none!important}.hero p.lead{margin:6px auto 16px!important}.hero .hero-serv{margin-top:12px!important}}
+@media(max-width:760px) and (max-height:700px){.hero .hero-eyebrow{display:none!important}.hero p.lead{display:none}}
+@media(prefers-reduced-motion:reduce){.hero .slides img.zm{animation:none}.hname span{transition:top 0s,opacity .4s!important;transform:none}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","@id":"https://lencoiscenter.netlify.app/#site","name":"Lençóis Center Turismo","url":"https://lencoiscenter.netlify.app/","inLanguage":["pt-BR","en","es"],"publisher":{"@id":"https://lencoiscenter.netlify.app/#negocio"}}</script>
 <link rel="preload" as="image" media="(min-aspect-ratio: 4/5)" href="fotos/hero-1-960.webp" imagesrcset="fotos/hero-1-480.webp 480w, fotos/hero-1-960.webp 960w, fotos/hero-1-1600.webp 1600w, fotos/hero-1-2200.webp 2200w" imagesizes="100vw" fetchpriority="high">
@@ -2002,10 +2067,9 @@ section{content-visibility:visible}
   <div class="hero-art" aria-hidden="true">
     <div class="slides" id="slides">
       <picture><source media="(max-aspect-ratio: 4/5)" srcset="fotos/hero-1m-720.webp 720w, fotos/hero-1m-960.webp 960w, fotos/hero-1m-1200.webp 1200w, fotos/hero-1m-1600.webp 1600w, fotos/hero-1m-2200.webp 2200w" sizes="75vh"><img src="fotos/hero-1-960.webp" srcset="fotos/hero-1-480.webp 480w, fotos/hero-1-720.webp 720w, fotos/hero-1-960.webp 960w, fotos/hero-1-1600.webp 1600w, fotos/hero-1-2200.webp 2200w" sizes="100vw" width="2752" height="1536" alt="" class="on" fetchpriority="high"></picture>
-      <img loading="lazy" fetchpriority="low" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="fotos/hero-2-960.webp" data-srcset="fotos/hero-2-480.webp 480w, fotos/hero-2-720.webp 720w, fotos/hero-2-960.webp 960w, fotos/hero-2-1600.webp 1600w, fotos/hero-2-2200.webp 2200w" sizes="100vw" width="1200" height="1600" decoding="async" style="background:url(data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAAAQBACdASoSABgAPu1ur1IppiQiqAgBMB2JYwAu/8AqE/k3xWWZiIsAAAD9pc1f7zVU/2t8U0b/lMqUIb3Q/TZ9ApAh49ZWDRfrB6FL7cQamqr3Fs6wENM76q9kYHyc3/NwW0DOFr3LUzhdZR7Bhd/6iwDdNp8D/vBaCs5PJ/vAjLmHtbkAAA==) center/cover" alt="" data-defer>
-      <img loading="lazy" fetchpriority="low" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="fotos/hero-3-960.webp" data-srcset="fotos/hero-3-480.webp 480w, fotos/hero-3-720.webp 720w, fotos/hero-3-960.webp 960w, fotos/hero-3-1600.webp 1600w, fotos/hero-3-2200.webp 2200w" sizes="100vw" width="1200" height="1600" decoding="async" style="background:url(data:image/webp;base64,UklGRowAAABXRUJQVlA4IIAAAAAwBQCdASoSABgAPu1mqk8ppaOiKA1RMB2JQBYj8tf7BKEcka6vPab/leaZ6+2hyb6hAAD+nLSwSHihj7D5Ug/qXLFTvP5DaUiXhmNV28jYuPFzIwq87wjtwYfFdzCsExR82c1KQI5nI1dqRSIfPmjcse4ANdxQaDxJ5s89BoAAAA==) center/cover" alt="" data-defer>
     </div>
-    <div class="shade"></div><div class="hero-veil"></div>
+    <div class="hname" id="hname" aria-hidden="true"><span>LEN<i>Ç</i>ÓIS</span></div>
+    <div class="hero-glow"></div><div class="shade"></div><div class="hero-veil"></div>
   </div>
   <div class="rv-mask" aria-hidden="true">
     <div class="rv-name"><span class="rv-l rv-l1">LENÇÓIS</span><span class="rv-l rv-l2">MARANHENSES</span></div>
@@ -3069,11 +3133,41 @@ $('pack').innerHTML=C.pack.map(x=>`<li>${escH(x)}</li>`).join('');
 
 /* fotos do topo */
 (()=>{const im=$$('#slides img');
-  const wake=()=>im.forEach(i=>{if(i.dataset.srcset){i.srcset=i.dataset.srcset;i.removeAttribute('data-srcset')}if(i.dataset.src){i.src=i.dataset.src;i.removeAttribute('data-src')}});
+  /* v61: nome atrás das dunas — cópia das fotos recortada no horizonte por cima do texto */
+  const HZ={"hero-1": {"r": 1.7916666666666667, "hz": 0.4974, "s": [0.5007, 0.5, 0.5, 0.4993, 0.4987, 0.4987, 0.498, 0.498, 0.4974, 0.4974, 0.4974, 0.4974, 0.4974, 0.4974, 0.4974, 0.4974, 0.4974, 0.4974, 0.4974, 0.4974, 0.498, 0.4987, 0.4993, 0.4987, 0.4993, 0.5, 0.5, 0.4987, 0.4974, 0.4961, 0.4948, 0.4954, 0.4954, 0.4967, 0.4987, 0.498, 0.4974, 0.498, 0.4967, 0.498, 0.4974, 0.4961, 0.4941, 0.4935, 0.4915, 0.4915, 0.4922, 0.4922, 0.4915, 0.4902, 0.4889, 0.4876, 0.4857, 0.4837, 0.4824, 0.4805, 0.4785, 0.4772, 0.4759, 0.4753, 0.4746], "svg": "<svg xmlns='http://www.w3.org/2000/svg' width='2752' height='1536' viewBox='0 0 2752 1536'><path d='M0,768 L19,768 L38,767 L57,767 L76,767 L95,767 L114,766 L133,766 L152,766 L171,766 L190,765 L209,765 L228,765 L247,765 L266,764 L285,764 L304,764 L323,764 L342,764 L361,763 L380,763 L399,763 L418,763 L437,763 L456,763 L475,763 L494,763 L513,763 L532,763 L551,763 L570,763 L589,763 L608,763 L627,763 L646,763 L665,763 L684,763 L703,763 L722,763 L741,763 L760,763 L779,763 L798,763 L817,763 L836,763 L855,763 L874,763 L893,763 L912,764 L931,765 L950,765 L969,766 L988,765 L1007,766 L1026,765 L1045,765 L1064,766 L1083,766 L1102,766 L1121,767 L1140,767 L1159,767 L1178,767 L1197,767 L1216,766 L1235,765 L1254,765 L1273,764 L1292,762 L1311,762 L1330,761 L1349,760 L1368,759 L1387,759 L1406,760 L1425,760 L1444,760 L1463,760 L1482,761 L1501,761 L1520,762 L1539,763 L1558,765 L1577,765 L1596,765 L1615,763 L1634,762 L1653,763 L1672,763 L1691,763 L1710,763 L1729,763 L1748,762 L1767,763 L1786,763 L1805,765 L1824,764 L1843,763 L1862,761 L1881,761 L1900,760 L1919,758 L1938,758 L1957,757 L1976,757 L1995,755 L2014,754 L2033,754 L2052,754 L2071,754 L2090,755 L2109,755 L2128,755 L2147,755 L2166,755 L2185,754 L2204,754 L2223,753 L2242,753 L2261,752 L2280,751 L2299,750 L2318,749 L2337,748 L2356,747 L2375,746 L2394,744 L2413,744 L2432,742 L2451,742 L2470,741 L2489,739 L2508,738 L2527,736 L2546,735 L2565,735 L2584,734 L2603,733 L2622,732 L2641,731 L2660,730 L2679,729 L2698,729 L2717,729 L2736,728 L2751,728 L2752,1536 L0,1536 Z'/></svg>"}, "hero-1m": {"r": 0.5581395348837209, "hz": 0.4964, "s": [0.4971, 0.4971, 0.4971, 0.4971, 0.4971, 0.4971, 0.4971, 0.4967, 0.4967, 0.4967, 0.4967, 0.4967, 0.4967, 0.4967, 0.4967, 0.4964, 0.4964, 0.4964, 0.4964, 0.4964, 0.4964, 0.4964, 0.4964, 0.4964, 0.4964, 0.4964, 0.4964, 0.4964, 0.4964, 0.4964, 0.4964, 0.496, 0.496, 0.496, 0.496, 0.496, 0.496, 0.496, 0.496, 0.496, 0.4956, 0.4956, 0.4956, 0.4956, 0.4956, 0.4956, 0.4953, 0.4953, 0.4949, 0.4953, 0.4953, 0.4953, 0.4949, 0.4949, 0.4953, 0.4953, 0.4949, 0.4949, 0.4949, 0.4949, 0.4945], "svg": "<svg xmlns='http://www.w3.org/2000/svg' width='1536' height='2752' viewBox='0 0 1536 2752'><path d='M0,1367 L10,1367 L20,1367 L30,1367 L40,1367 L50,1367 L60,1367 L70,1367 L80,1367 L90,1367 L100,1367 L110,1367 L120,1367 L130,1367 L140,1367 L150,1367 L160,1367 L170,1366 L180,1366 L190,1366 L200,1366 L210,1366 L220,1366 L230,1366 L240,1366 L250,1366 L260,1366 L270,1366 L280,1366 L290,1366 L300,1366 L310,1366 L320,1366 L330,1366 L340,1366 L350,1366 L360,1366 L370,1366 L380,1365 L390,1365 L400,1365 L410,1365 L420,1365 L430,1365 L440,1365 L450,1365 L460,1365 L470,1365 L480,1365 L490,1365 L500,1365 L510,1365 L520,1365 L530,1365 L540,1365 L550,1365 L560,1365 L570,1365 L580,1365 L590,1365 L600,1365 L610,1365 L620,1365 L630,1365 L640,1365 L650,1365 L660,1365 L670,1365 L680,1365 L690,1365 L700,1365 L710,1365 L720,1365 L730,1365 L740,1365 L750,1365 L760,1365 L770,1365 L780,1365 L790,1364 L800,1364 L810,1364 L820,1364 L830,1364 L840,1364 L850,1364 L860,1364 L870,1364 L880,1364 L890,1364 L900,1364 L910,1364 L920,1364 L930,1364 L940,1364 L950,1364 L960,1364 L970,1363 L980,1363 L990,1363 L1000,1364 L1010,1364 L1020,1363 L1030,1363 L1040,1363 L1050,1363 L1060,1363 L1070,1363 L1080,1363 L1090,1363 L1100,1363 L1110,1363 L1120,1363 L1130,1363 L1140,1363 L1150,1363 L1160,1363 L1170,1362 L1180,1362 L1190,1362 L1200,1362 L1210,1362 L1220,1362 L1230,1361 L1240,1362 L1250,1362 L1260,1362 L1270,1362 L1280,1362 L1290,1362 L1300,1362 L1310,1362 L1320,1361 L1330,1361 L1340,1361 L1350,1361 L1360,1361 L1370,1361 L1380,1362 L1390,1362 L1400,1362 L1410,1362 L1420,1361 L1430,1361 L1440,1361 L1450,1361 L1460,1361 L1470,1361 L1480,1361 L1490,1361 L1500,1361 L1510,1361 L1520,1361 L1530,1361 L1535,1360 L1536,2752 L0,2752 Z'/></svg>"}};
+  const hn=document.getElementById('hname'),sl=document.getElementById('slides');let fgI=[],fgEl=null,cur=0,hnF=null;
+  const keyOf=()=>matchMedia('(max-aspect-ratio: 4/5)').matches?'hero-1m':'hero-1';
+  const setM=n=>{const i=fgI[n];if(!i)return;const k=keyOf(n);if(i._k===k)return;i._k=k;i.style.setProperty('--m','url("data:image/svg+xml,'+encodeURIComponent(HZ[k].svg)+'")')};
+  const place=()=>{if(!hn||!fgEl)return;const W=sl.clientWidth,H=sl.clientHeight;if(!W||!H)return;const d=HZ[keyOf(cur)],sp=hn.firstElementChild;
+    const dh=Math.max(W/d.r,H),dw=dh*d.r,ox=(W-dw)/2,oy=(H-dh)/2,o=0,S=1;
+    sp.style.fontSize='100px';let f=Math.min(100*W*(W<=760?.94:.92)/sp.offsetWidth,352);sp.style.fontSize='';
+    const tw=sp.offsetWidth*f/100,x0=(W-tw)/2+tw*.03,x1=(W+tw)/2-tw*.03;let hy=1e9;
+    d.s.forEach((v,j)=>{const x=ox+dw*j/(d.s.length-1);if(x<x0||x>x1)return;const y=oy+v*dh;if(y<hy)hy=y});if(hy>1e8)hy=oy+d.hz*dh;
+    const f0=f;let cap=f*.74;const room=hy-(W<=760?96:110);if(cap*.94>room){f*=room/(cap*.94);cap=f*.74}
+    const art=sl.parentElement;art.style.setProperty('--hzo',(oy+d.hz*dh).toFixed(1)+'px');[hn,hnF].forEach(e=>{if(!e)return;e.style.setProperty('--hf',f.toFixed(1)+'px');e.style.setProperty('--hy',(hy-cap*.94).toFixed(1)+'px')});
+    const vert=keyOf()==='hero-1m';if(hnF)hnF.hidden=!vert;
+    if(hnF&&vert){const ci=hnF.querySelector('i'),mk=hnF.querySelector('s'),sp2=hnF.firstElementChild;if(ci&&mk){
+      // respiro: a cedilha não pode encostar no texto de baixo (encolhe o nome até 15% se precisar)
+      const hc=document.querySelector('.hero .hero-content'),art=sl.parentElement;
+      for(let k=0;k<3&&hc;k++){const base=sp2.offsetTop+mk.offsetTop,ced=base+f*.24,ct=hc.getBoundingClientRect().top-art.getBoundingClientRect().top;
+        if(ced<=ct-16||f<=f0*.85)break;const nf=Math.max(f0*.85,f*(ct-16-hy)/(ced-hy));if(!(nf<f))break;f=nf;cap=f*.74;
+        [hn,hnF].forEach(e=>{e.style.setProperty('--hf',f.toFixed(1)+'px');e.style.setProperty('--hy',(hy-cap*.94).toFixed(1)+'px')})}
+      hnF.style.setProperty('--cb',(mk.offsetTop-ci.offsetTop-f*.03).toFixed(1)+'px')}}
+    fgI.forEach((_,n)=>setM(n));fgEl.classList.add('ok');hn.classList.add('ok');if(hnF)hnF.classList.add('ok');if(!RM&&!sl._zm){sl._zm=1;im.concat(fgI).forEach(i=>i.classList.add('zm'))}};
+  if(hn&&sl){fgEl=sl.cloneNode(true);fgEl.id='slidesFg';fgEl.classList.add('fg');fgEl.setAttribute('aria-hidden','true');
+    fgEl.querySelectorAll('img').forEach(i=>{i.removeAttribute('fetchpriority');i.alt=''});hn.after(fgEl);fgI=[...fgEl.querySelectorAll('img')];hnF=hn.cloneNode(true);hnF.removeAttribute('id');hnF.classList.add('front');hnF.querySelector('span').append(document.createElement('s'));fgEl.after(hnF);
+    const go2=()=>document.fonts&&document.fonts.load?document.fonts.load("700 100px 'DM Sans'").then(place,place):place();go2();
+    addEventListener('resize',()=>{fgI.forEach(i=>i._k=null);place()},{passive:true});
+    if(!RM){const rvE=document.querySelector('.rv')||sl;let tk=0;const par=()=>{tk=0;const r=rvE.getBoundingClientRect(),past=Math.max(0,innerHeight-r.bottom);if(past>innerHeight*1.2)return;{const t='0 '+(past*.28).toFixed(1)+'px';hn.style.translate=t;if(hnF)hnF.style.translate=t}};
+      addEventListener('scroll',()=>{if(!tk)tk=requestAnimationFrame(par)},{passive:true})}}
+  if(!RM&&matchMedia('(pointer:fine)').matches)$$('.hero .btn-sun').forEach(b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${((e.clientX-r.left-r.width/2)*.18).toFixed(1)}px,${((e.clientY-r.top-r.height/2)*.28-3).toFixed(1)}px)`});b.addEventListener('pointerleave',()=>{b.style.transform=''})});
+  window.__heroSlide=n=>{cur=n;if(fgI.length){fgI.forEach(i=>i.classList.remove('on'));fgI[n]&&fgI[n].classList.add('on')}place()};
+
+  const wake=()=>im.concat(fgI).forEach(i=>{if(i.dataset.srcset){i.srcset=i.dataset.srcset;i.removeAttribute('data-srcset')}if(i.dataset.src){i.src=i.dataset.src;i.removeAttribute('data-src')}});
   if(document.readyState==='complete')setTimeout(wake,600);else addEventListener('load',()=>setTimeout(wake,600),{once:true});
   if(im.length<2)return;let k=0;
   const go=()=>{if(document.hidden||(window.__rvP!=null&&window.__rvP<.98))return;wake();const n=(k+1)%im.length,nx=im[n];
-    const swap=()=>{im[k].classList.remove('on');k=n;nx.classList.add('on')};
+    const swap=()=>{im[k].classList.remove('on');k=n;nx.classList.add('on');window.__heroSlide(n)};
     if(nx.complete&&nx.naturalWidth)swap();else nx.addEventListener('load',swap,{once:true})};
   setInterval(go,5500)})();
 });
@@ -3262,7 +3356,7 @@ window.bumpSum=function bumpSum(s,tot){
     mask.style.opacity=(1-io(seg(p,.46,.64))).toFixed(3);
     dim.style.opacity=(.55*(1-io(seg(p,.34,.64)))).toFixed(3);
     // 3) a foto vem do fundo e assenta
-    slides.style.transform=RM?'none':`scale(${(1.32-.32*eo(seg(p,0,.86))).toFixed(4)})`;
+    {const t=RM?'none':`scale(${(1.32-.32*eo(seg(p,0,.86))).toFixed(4)})`;slides.style.transform=t;const f2=document.getElementById('slidesFg');if(f2)f2.style.transform=t;document.querySelectorAll('.hname').forEach(h=>h.style.transform=t)}
     shadeEl.style.opacity=((innerWidth<=760?.3:.55)*io(seg(p,.58,.8))).toFixed(3);read.style.opacity=io(seg(p,.6,.8)).toFixed(3);
     // textos de apoio somem logo no começo
     const f=1-seg(p,0,.1);top_.style.opacity=hint.style.opacity=f.toFixed(3);
