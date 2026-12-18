@@ -1988,6 +1988,12 @@ html .to-top.show:not(.up){opacity:0!important;pointer-events:none!important;tra
 .rp-p{white-space:nowrap;font-size:1.25rem!important}
 .rp-go{padding-left:16px!important;padding-right:16px!important}
 }
+.tour.tq .tour-info h3{top:var(--h3t)!important;bottom:auto!important}
+.tour.tq .meta{top:var(--mt)!important;bottom:auto!important;left:20px!important;right:auto!important;translate:none!important}
+/* v69: no celular o selo "Tudo num só lugar" nunca encosta no título */
+@media(max-width:980px){.xf-pin{padding-top:136px!important}.xf-pill{white-space:nowrap;font-size:.72rem!important;padding-right:12px!important}.xf-top{gap:10px}}
+@media(max-width:980px) and (max-height:620px){.xf-stack{width:min(40vw,24svh*.74,200px)!important}.xf-pin{padding-top:128px!important}}
+@media(max-width:980px) and (max-height:760px){.xf-stack{width:min(46vw,30svh*.74,260px)!important}.xf-h{font-size:clamp(2.3rem,10.5vw,3rem)!important}.xf-right{padding:8px 0 10px!important}.xf-cta{margin-top:14px!important;padding:13px 24px!important}.xf-foot{margin-top:12px!important}}
 /* v64: desempenho no celular — menos camadas fixas e nada animando fora da tela */
 [data-scrub] .sc,.rx-pt,.sn-ph,.sn-info,.gal .ph,.rx-photo img,.rm-glow{will-change:auto!important}
 .anim-off,.anim-off::before,.anim-off::after,.anim-off *,.anim-off *::before,.anim-off *::after{animation-play-state:paused!important}
@@ -2900,6 +2906,13 @@ navLinks.forEach(a=>{const s=document.querySelector(a.getAttribute('href'));if(s
 /* Topo */
 const topBtn=$('toTop'),art=document.querySelector('.hero-art');
 if(matchMedia('(max-width:760px)').matches){let ly=scrollY,acc=0;addEventListener('scroll',()=>{const y=scrollY,d=y-ly;ly=y;acc=(d<0)===(acc<0)?acc+d:d;if(acc<-80)topBtn.classList.add('up');else if(acc>40)topBtn.classList.remove('up')},{passive:true})}
+/* v69: horário e nome do passeio empilhados na foto, sem um cobrir o outro */
+(()=>{const cards=[...document.querySelectorAll('.tour')];if(!cards.length)return;
+const fit=()=>{const r=[];cards.forEach(t=>{const h=t.querySelector('.tour-info h3'),me=t.querySelector('.meta'),ph=t.querySelector('.ph');if(!h||!me||!ph)return;
+const abs=getComputedStyle(h).position==='absolute'&&getComputedStyle(me).position==='absolute';r.push([t,h,me,abs,abs&&ph.offsetHeight,abs&&h.offsetHeight,abs&&me.offsetHeight])});
+r.forEach(([t,h,me,abs,P,H,M])=>{if(!abs){t.classList.remove('tq');return}const ht=P-16-H;t.style.setProperty('--h3t',ht+'px');t.style.setProperty('--mt',(ht-10-M)+'px');t.classList.add('tq')})};
+fit();addEventListener('resize',()=>requestAnimationFrame(fit),{passive:true});document.fonts&&document.fonts.ready.then(fit);addEventListener('load',fit);
+if('ResizeObserver' in window){const ro=new ResizeObserver(()=>requestAnimationFrame(fit));cards.forEach(c=>ro.observe(c))}})();
 topBtn.addEventListener('click',()=>{scrollTo({top:0,behavior:RM?'auto':'smooth'});nav.querySelector('.brand').focus({preventScroll:true})});
 
 /* Galeria */
