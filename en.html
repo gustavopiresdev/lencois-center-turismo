@@ -1868,7 +1868,7 @@ section{content-visibility:visible}
 .btn-ghost:hover,.hero-serv a:hover,.xf-pill:hover{transform:scale(1.04)}
 .btn-ghost:active,.ring-arr:active,.to-top:active{transform:scale(.95)!important}
 /* refração nas bordas (Chrome/Edge) */
-.lg-ref .btn-ghost,.lg-ref .hero .btn-ghost,.lg-ref .pill,.lg-ref .hero-serv a,.lg-ref .xf-pill,.lg-ref .ring-arr,.lg-ref .to-top,.lg-ref .xf-glass,.lg-ref .mbar{
+.lg-ref .btn-ghost,.lg-ref .hero .btn-ghost,.lg-ref .pill,.lg-ref .hero-serv a,.lg-ref .xf-pill,.lg-ref .ring-arr,.lg-ref .xf-glass{
   -webkit-backdrop-filter:url(#lg-r) blur(14px) saturate(190%) brightness(1.05)!important;
   backdrop-filter:url(#lg-r) blur(14px) saturate(190%) brightness(1.05)!important}
 @media (prefers-reduced-transparency:reduce){
@@ -2034,6 +2034,10 @@ section{content-visibility:visible}
 @media(min-width:761px) and (max-height:860px){.hero .hero-eyebrow{display:none!important}.hero p.lead{margin:6px auto 16px!important}.hero .hero-serv{margin-top:12px!important}}
 @media(max-width:760px) and (max-height:700px){.hero .hero-eyebrow{display:none!important}.hero p.lead{display:none}}
 @media(prefers-reduced-motion:reduce){.hero .slides img.zm{animation:none}.hname span{transition:top 0s,opacity .4s!important;transform:none}}
+
+/* v64: desempenho no celular — menos camadas fixas e nada animando fora da tela */
+[data-scrub] .sc,.rx-pt,.sn-ph,.sn-info,.gal .ph,.rx-photo img,.rm-glow{will-change:auto!important}
+.anim-off,.anim-off::before,.anim-off::after,.anim-off *,.anim-off *::before,.anim-off *::after{animation-play-state:paused!important}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","@id":"https://lencoiscenter.netlify.app/#site","name":"Lençóis Center Turismo","url":"https://lencoiscenter.netlify.app/","inLanguage":["pt-BR","en","es"],"publisher":{"@id":"https://lencoiscenter.netlify.app/#negocio"}}</script>
 <link rel="preload" as="image" media="(min-aspect-ratio: 4/5)" href="fotos/hero-1-960.webp" imagesrcset="fotos/hero-1-480.webp 480w, fotos/hero-1-960.webp 960w, fotos/hero-1-1600.webp 1600w, fotos/hero-1-2200.webp 2200w" imagesizes="100vw" fetchpriority="high">
@@ -3782,7 +3786,10 @@ idle(()=>{
 ric(pump);
 
 /* Liquid glass: luz que segue o dedo/mouse + refração no Chromium */
-try{if(window.chrome&&CSS.supports('backdrop-filter','url(#lg-r) blur(1px)')&&!RM)document.documentElement.classList.add('lg-ref');}catch(e){}
+/* lente SVG só em telas com mouse: no toque ela é refeita pelo processador a cada quadro */
+try{if(window.chrome&&matchMedia('(pointer:fine)').matches&&CSS.supports('backdrop-filter','url(#lg-r) blur(1px)')&&!RM)document.documentElement.classList.add('lg-ref');}catch(e){}
+/* animações em loop pausam quando saem da tela */
+try{if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('anim-off',!e.isIntersecting)),{rootMargin:'120px 0px'});document.querySelectorAll('.btn-sun,.hero-art,.rx-frames,.xf-mouse,.gt-track,.sn-run,.rm-flut,.marquee-track,.mq-t,.hint,[class*=hint]').forEach(el=>io.observe(el))}}catch(e){}
 idle(()=>{const sel='.btn-ghost,.pill,.hero-serv a,.xf-pill,.xf-glass,.mbar,.ring-arr,.ring-panel,.to-top';
   addEventListener('pointermove',e=>{const el=e.target.closest&&e.target.closest(sel);if(!el)return;const r=el.getBoundingClientRect();
     el.style.setProperty('--lx',((e.clientX-r.left)/r.width*100).toFixed(1)+'%');el.style.setProperty('--ly',((e.clientY-r.top)/r.height*100).toFixed(1)+'%');},{passive:true});});
