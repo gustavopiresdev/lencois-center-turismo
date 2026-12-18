@@ -1868,7 +1868,7 @@ section{content-visibility:visible}
 .btn-ghost:hover,.hero-serv a:hover,.xf-pill:hover{transform:scale(1.04)}
 .btn-ghost:active,.ring-arr:active,.to-top:active{transform:scale(.95)!important}
 /* refração nas bordas (Chrome/Edge) */
-.lg-ref .btn-ghost,.lg-ref .hero .btn-ghost,.lg-ref .pill,.lg-ref .hero-serv a,.lg-ref .xf-pill,.lg-ref .ring-arr,.lg-ref .xf-glass{
+.lg-ref .btn-ghost,.lg-ref .hero .btn-ghost,.lg-ref .pill,.lg-ref .hero-serv a,.lg-ref .xf-pill,.lg-ref .ring-arr,.lg-ref .to-top,.lg-ref .xf-glass,.lg-ref .mbar{
   -webkit-backdrop-filter:url(#lg-r) blur(14px) saturate(190%) brightness(1.05)!important;
   backdrop-filter:url(#lg-r) blur(14px) saturate(190%) brightness(1.05)!important}
 @media (prefers-reduced-transparency:reduce){
@@ -3800,8 +3800,7 @@ idle(()=>{
 ric(pump);
 
 /* Liquid glass: luz que segue o dedo/mouse + refração no Chromium */
-/* lente SVG só em telas com mouse: no toque ela é refeita pelo processador a cada quadro */
-try{if(window.chrome&&matchMedia('(pointer:fine)').matches&&CSS.supports('backdrop-filter','url(#lg-r) blur(1px)')&&!RM)document.documentElement.classList.add('lg-ref');}catch(e){}
+try{if(window.chrome&&CSS.supports('backdrop-filter','url(#lg-r) blur(1px)')&&!RM)document.documentElement.classList.add('lg-ref');}catch(e){}
 /* animações em loop pausam quando saem da tela */
 try{if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('anim-off',!e.isIntersecting)),{rootMargin:'120px 0px'});document.querySelectorAll('.btn-sun,.hero-art,.rx-frames,.xf-mouse,.gt-track,.sn-run,.rm-flut,.marquee-track,.mq-t,.hint,[class*=hint]').forEach(el=>io.observe(el))}}catch(e){}
 idle(()=>{const sel='.btn-ghost,.pill,.hero-serv a,.xf-pill,.xf-glass,.mbar,.ring-arr,.ring-panel,.to-top';
