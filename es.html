@@ -1970,6 +1970,17 @@ section{content-visibility:visible}
 @media(prefers-reduced-motion:reduce){.hero-art::after{animation:none}@view-transition{navigation:none}}
 .tour-kids{margin:-6px 0 22px;font-size:.9rem;color:var(--muted)}
 
+/* v68: experiência no celular — áreas de toque maiores (sem mudar o visual), textos pequenos legíveis, botão de topo só ao rolar para cima */
+@media (max-width:760px){
+.lang-m a,.xf-social a,.hero-wa,.link.js-pol,footer li a,#clearForm{position:relative}
+.lang-m a::after,.xf-social a::after,.hero-wa::after,.link.js-pol::after,footer li a::after,#clearForm::after{content:"";position:absolute;left:50%;top:50%;width:max(100%,44px);height:44px;transform:translate(-50%,-50%)}
+.lang-m a::after{width:100%}
+footer li a{display:inline-block;padding:6px 0}
+.nav-links a{min-height:44px;display:inline-flex;align-items:center}
+#clearForm{white-space:nowrap}
+.val small,.tk-stub small,.trip-end small,.mode-tag,.mbar-p small,.sn-info small,.vh,.rx-acts li{font-size:12px!important}
+html .to-top.show:not(.up){opacity:0!important;pointer-events:none!important;transform:translateY(10px)}
+}
 /* v64: desempenho no celular — menos camadas fixas e nada animando fora da tela */
 [data-scrub] .sc,.rx-pt,.sn-ph,.sn-info,.gal .ph,.rx-photo img,.rm-glow{will-change:auto!important}
 .anim-off,.anim-off::before,.anim-off::after,.anim-off *,.anim-off *::before,.anim-off *::after{animation-play-state:paused!important}
@@ -2858,6 +2869,7 @@ navLinks.forEach(a=>{const s=document.querySelector(a.getAttribute('href'));if(s
 
 /* Topo */
 const topBtn=$('toTop'),art=document.querySelector('.hero-art');
+if(matchMedia('(max-width:760px)').matches){let ly=scrollY,acc=0;addEventListener('scroll',()=>{const y=scrollY,d=y-ly;ly=y;acc=(d<0)===(acc<0)?acc+d:d;if(acc<-80)topBtn.classList.add('up');else if(acc>40)topBtn.classList.remove('up')},{passive:true})}
 topBtn.addEventListener('click',()=>{scrollTo({top:0,behavior:RM?'auto':'smooth'});nav.querySelector('.brand').focus({preventScroll:true})});
 
 /* Galeria */
