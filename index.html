@@ -1476,6 +1476,8 @@ section:has(>.wrap>.cta){margin-bottom:0!important}
   .rx-acts{left:50%;right:auto;translate:-50% 0;bottom:18px}
 }
 @media(max-width:760px){.rx-a4 .rx-s{display:none}}
+@media(max-width:760px) and (max-height:720px){.rx{--ph:min(calc(var(--pw)*1.05),34svh);--pt:78px}.rx-h{font-size:1.32rem}.rx-real{font-size:.8rem}.rx-cta{margin-top:10px}}
+@media(max-width:760px) and (max-height:600px){.rx{--ph:min(calc(var(--pw)*1.05),29svh)}}
 @media(prefers-reduced-motion:reduce){.rx-txt>*{transition:opacity .4s;translate:none!important}.rx-photo img{scale:1!important}}
 
 /* v39: FAQ editorial, contato, faixas, cursor, barra de reserva */
@@ -1980,6 +1982,11 @@ footer li a{display:inline-block;padding:6px 0}
 #clearForm{white-space:nowrap}
 .val small,.tk-stub small,.trip-end small,.mode-tag,.mbar-p small,.sn-info small,.vh,.rx-acts li{font-size:12px!important}
 html .to-top.show:not(.up){opacity:0!important;pointer-events:none!important;transform:translateY(10px)}
+}
+@media (max-width:360px){
+.brand{gap:7px}.brand img{width:40px;height:40px}.brand span{font-size:12.5px!important}
+.rp-p{white-space:nowrap;font-size:1.25rem!important}
+.rp-go{padding-left:16px!important;padding-right:16px!important}
 }
 /* v64: desempenho no celular — menos camadas fixas e nada animando fora da tela */
 [data-scrub] .sc,.rx-pt,.sn-ph,.sn-info,.gal .ph,.rx-photo img,.rm-glow{will-change:auto!important}
