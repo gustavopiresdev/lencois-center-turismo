@@ -2016,6 +2016,10 @@ html .ring-card.front{box-shadow:0 30px 44px -26px rgba(10,39,65,.65),0 0 0 2px 
 #tours.tour-grid{scroll-snap-type:x mandatory!important;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
 #tours.tour-grid>.tour{scroll-snap-align:center;scroll-snap-stop:always}
 }
+/* v72: no toque a abertura toca sozinha (sem prender a rolagem) */
+.rv.rv-auto{height:auto!important}
+.rv.rv-auto .rv-stage{position:relative!important;height:100svh!important}
+.rv.rv-auto .rv-hint{display:none!important}
 /* v64: desempenho no celular — menos camadas fixas e nada animando fora da tela */
 [data-scrub] .sc,.rx-pt,.sn-ph,.sn-info,.gal .ph,.rx-photo img,.rm-glow{will-change:auto!important}
 .anim-off,.anim-off::before,.anim-off::after,.anim-off *,.anim-off *::before,.anim-off *::after{animation-play-state:paused!important}
@@ -3294,7 +3298,29 @@ window.bumpSum=function bumpSum(s,tot){
   const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),seg=(p,a,b)=>cl((p-a)/(b-a)),
     io=k=>k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2,eo=k=>1-Math.pow(1-k,3),ei=k=>k*k*k;
   let last=-1,rq=false,goOn=false;
-  const paint=()=>{rq=false;
+  // no toque (iPhone/Android) a abertura toca sozinha, animada pelo próprio navegador fora da rolagem
+  const AUTO=!RM&&window.__coarse&&!!Element.prototype.animate;if(AUTO)rv.classList.add('rv-auto');
+  const vals=p=>{const o={lines:[],ALL:[]};
+    const a=io(seg(p,0,.3));lines.forEach((l,k)=>o.lines.push(`translateX(${((k%2?1:-1)*a*(mode==='v'?3:2.2)).toFixed(2)}vw)`));
+    const n=ALL.length;ALL.forEach((el,i)=>{const k=seg(p,.02+i/n*.16,.2+i/n*.16);o.ALL.push(`translateY(${(k>0&&k<1?-Math.sin(k*Math.PI)*.06:0).toFixed(3)}em)`)});
+    const z=ei(seg(p,.14,.64));o.mask=`scale(${Math.exp(Math.log(window.__coarse?30:70)*z).toFixed(4)})`;o.maskO=(1-io(seg(p,.46,.64))).toFixed(3);
+    o.dim=(.55*(1-io(seg(p,.34,.64)))).toFixed(3);o.slides=`scale(${(1.32-.32*eo(seg(p,0,.86))).toFixed(4)})`;
+    o.shade=((innerWidth<=760?.3:.55)*io(seg(p,.58,.8))).toFixed(3);o.read=io(seg(p,.6,.8)).toFixed(3);o.top=(1-seg(p,0,.1)).toFixed(3);
+    const hk=eo(seg(p,.66,.84));o.hc=hk.toFixed(3);o.hcT=`translateY(${((1-hk)*40).toFixed(1)}px)`;return o};
+  const state=p=>{const done=p>.72;stage.classList.toggle('done',done);
+    if(done&&!goOn){goOn=true;hero.classList.add('go')}else if(p<.6&&goOn){goOn=false;hero.classList.remove('go')}
+    const light=p<.55;if(root.classList.contains('rv-light')!==light){root.classList.toggle('rv-light',light);onScroll()}};
+  let played=false;
+  const play=()=>{if(played)return;played=true;window.__rvP=0;state(0);
+    const END=.86,N=44,D=3400,fr={lines:lines.map(()=>[]),ALL:ALL.map(()=>[]),mask:[],dim:[],slides:[],shade:[],read:[],top:[],hc:[]};
+    for(let s=0;s<=N;s++){const p=END*s/N,v=vals(p),off=s/N;
+      v.lines.forEach((t,k)=>fr.lines[k].push({offset:off,transform:t}));v.ALL.forEach((t,k)=>fr.ALL[k].push({offset:off,transform:t}));
+      fr.mask.push({offset:off,transform:v.mask,opacity:v.maskO});fr.dim.push({offset:off,opacity:v.dim});fr.slides.push({offset:off,transform:v.slides});
+      fr.shade.push({offset:off,opacity:v.shade});fr.read.push({offset:off,opacity:v.read});fr.top.push({offset:off,opacity:v.top});fr.hc.push({offset:off,opacity:v.hc,transform:v.hcT})}
+    const opt={duration:D,fill:'forwards',easing:'linear'},an=(el,f)=>el&&el.animate(f,opt);
+    lines.forEach((l,k)=>an(l,fr.lines[k]));ALL.forEach((el,k)=>an(el,fr.ALL[k]));an(mask,fr.mask);an(dim,fr.dim);an(slides,fr.slides);an(shadeEl,fr.shade);an(read,fr.read);an(top_,fr.top);an(hint,fr.top);an(hc,fr.hc);
+    setTimeout(()=>state(.56),D*.55/END);setTimeout(()=>{state(1)},D*.73/END);setTimeout(()=>{window.__rvP=1;mask.style.visibility='hidden'},D+50)};
+  const paint=()=>{rq=false;if(AUTO)return;
     const r=rv.getBoundingClientRect(),dist=r.height-innerHeight,p=cl(-r.top/dist);
     window.__rvP=p;if(Math.abs(p-last)<.0005)return;last=p;
     // 1) as linhas se afastam e as letras sobem em cascata
@@ -3320,8 +3346,10 @@ window.bumpSum=function bumpSum(s,tot){
   const req=()=>{if(!rq){rq=true;requestAnimationFrame(paint)}};
   addEventListener('scroll',req,{passive:true});
   let lw=innerWidth;addEventListener('resize',()=>{if(innerWidth===lw)return;lw=innerWidth;fit();last=-1;req()});addEventListener('orientationchange',()=>setTimeout(()=>{fit();last=-1;req()},250));
-  (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(()=>{fit();name.classList.add('fit');last=-1;paint()});
-  setTimeout(()=>{if(!name.classList.contains('fit')){fit();name.classList.add('fit')}},2500);
+  (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(()=>{fit();name.classList.add('fit');last=-1;paint();if(AUTO)setTimeout(play,700)});
+  setTimeout(()=>{if(!name.classList.contains('fit')){fit();name.classList.add('fit')}if(AUTO)play()},2500);
+  if(AUTO){const v=vals(0);mask.style.transform=v.mask;slides.style.transform=v.slides;dim.style.opacity=v.dim;hc.style.opacity=0;shadeEl.style.opacity=0;read.style.opacity=0;state(0);
+    addEventListener('scroll',()=>{if(!played&&scrollY>20)play()},{passive:true})}
   fit();paint();
 })();
 

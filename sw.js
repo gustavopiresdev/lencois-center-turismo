@@ -1,5 +1,5 @@
 /* Lençóis Center Turismo — service worker: funciona offline e carrega mais rápido */
-const V='pc-f845ce51b0';
+const V='pc-3429d81b80';
 const CORE=['./','index.html','en.html','es.html','catalogo.html','catalogo-en.html','catalogo-es.html','404.html','manifest.webmanifest',
  'assets/dados.js','assets/logo.jpg','assets/icon-192.png','assets/fonts/fraunces.woff2','assets/fonts/dmsans-400.woff2',
  'assets/fonts/dmsans-500.woff2','assets/fonts/dmsans-700.woff2','assets/fonts/caveat-700.woff2'];
