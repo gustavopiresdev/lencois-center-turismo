@@ -2023,6 +2023,14 @@ html .ring-card.front{box-shadow:0 30px 44px -26px rgba(10,39,65,.65),0 0 0 2px 
 /* v73: espaço para a cedilha do Ç não encostar na linha de baixo */
 .rv-name .rv-l2{margin-top:.34em!important}
 .rv-name.v .rv-l2{margin-top:.24em!important}
+/* v74: setas nos passeios, aceno de "arraste" e mapa visível */
+.tn-arr{display:inline-flex;gap:8px;margin-left:4px}
+.tn-arr button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line2);background:#fff;color:var(--navy);display:grid;place-items:center;box-shadow:0 6px 14px -8px rgba(14,53,87,.45);transition:opacity .2s,transform .15s}
+.tn-arr button:active{transform:scale(.92)}
+.tn-arr button:disabled{opacity:.35}
+@keyframes tnNudge{0%,100%{transform:translateX(0)}35%{transform:translateX(-34px)}60%{transform:translateX(0)}78%{transform:translateX(-12px)}}
+#tours.tn-nudge>.tour{animation:tnNudge 1.2s cubic-bezier(.45,0,.25,1)}
+.tk-ph img{object-position:50% 62%}
 /* v64: desempenho no celular — menos camadas fixas e nada animando fora da tela */
 [data-scrub] .sc,.rx-pt,.sn-ph,.sn-info,.gal .ph,.rx-photo img,.rm-glow{will-change:auto!important}
 .anim-off,.anim-off::before,.anim-off::after,.anim-off *,.anim-off *::before,.anim-off *::after{animation-play-state:paused!important}
@@ -2375,7 +2383,7 @@ html .ring-card.front{box-shadow:0 30px 44px -26px rgba(10,39,65,.65),0 0 0 2px 
   <div class="tk-intro reveal">
     <h3>Rotas que a gente faz</h3>
     <p>Carro só para você e seu grupo, com motorista experiente na estrada.</p>
-    <div class="ph tk-ph"><img loading="lazy" fetchpriority="low" src="fotos/carro-transfer-960.webp" srcset="fotos/carro-transfer-480.webp 480w, fotos/carro-transfer-720.webp 720w, fotos/carro-transfer-960.webp 960w, fotos/carro-transfer-1600.webp 1600w" sizes="(max-width:760px) 92vw, (max-width:980px) 46vw, 31vw" width="1050" height="1400" decoding="async" style="background:url(data:image/webp;base64,UklGRp4AAABXRUJQVlA4IJIAAAAQBQCdASoSABgAPu1qrlCppaQiqAqpMB2JQBOmXBX/wB08199DW6fiYn+QFwnWkggAAP3imsldKCZJbOhDpmqBzAjV6Qef96WFykHe6skNl0tEB7BGQDAjWBK1eBeH52pNRhICwxS6zTrUcmuNUqDisjwowGBItCEBqmNo5TrGelUtMIkC5Gi76t8ghhHeLgAAAA==) center/cover" alt="Carro do transfer" onerror="this.remove()"></div>
+    <div class="ph tk-ph"><img loading="lazy" fetchpriority="low" src="fotos/carro-transfer-960.webp" srcset="fotos/carro-transfer-480.webp 480w, fotos/carro-transfer-720.webp 720w, fotos/carro-transfer-960.webp 960w, fotos/carro-transfer-1600.webp 1600w" sizes="(max-width:760px) 92vw, (max-width:980px) 46vw, 31vw" width="1050" height="1400" decoding="async" style="background:url(data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAACQBACdASoSABgAPu1mrE+ppaQiMBgIATAdiWUAwoAQ76/lR6KrRamV2XU3owAA/t5hZ9F5F9w3TtPhZKEbf9JNPQX7hsXSJkgMHbWA2KapmWz0lce9ZvQAEt6dO6aKXLopi39uUYLSXMhSX+rb720Cqfm8AAAA) center/cover" alt="Veículo da Lençóis Center" onerror="this.remove()"></div>
   </div>
   <div class="tk-list">
     <!-- EDITAR: rotas, duração e preços reais -->
@@ -2587,7 +2595,7 @@ html .ring-card.front{box-shadow:0 30px 44px -26px rgba(10,39,65,.65),0 0 0 2px 
       <div class="loc-acts"><a href="https://wa.me/5598984754221" class="btn btn-sun js-wa" data-msg="Olá! Pode me mandar a localização da Lençóis Center Turismo?">Pedir localização</a><a href="tel:+5598984754221" class="loc-call">Ligar <span aria-hidden="true">↗</span></a></div>
     </div>
     <div class="map reveal d1">
-      <div class="map-gate" id="mapGate"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg><b>Barreirinhas - MA</b><button type="button" class="btn btn-navy" id="loadMap">Mostrar mapa</button><small>O mapa é do Google Maps e só carrega quando você clicar. Veja a <button type="button" class="link js-pol">Política de Privacidade</button>.</small></div>
+      <div class="map-gate" id="mapGate"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg><b>Barreirinhas - MA</b><button type="button" class="btn btn-navy" id="loadMap">Mostrar mapa</button><small>O mapa é do Google Maps. Veja a <button type="button" class="link js-pol">Política de Privacidade</button>.</small></div>
     </div>
   </div>
 </section>
@@ -2669,7 +2677,7 @@ html .ring-card.front{box-shadow:0 30px 44px -26px rgba(10,39,65,.65),0 0 0 2px 
     <h3>6. Serviços de terceiros no site</h3>
     <ul>
       <li><b>Open-Meteo</b>: para mostrar o clima de agora em Barreirinhas, o site consulta esse serviço gratuito de previsão do tempo, que recebe dados técnicos como o seu endereço IP. Nenhum dado seu é enviado.</li>
-      <li><b>Google Maps</b>: o mapa só é carregado se você tocar em "Mostrar mapa". A partir daí o Google pode usar cookies, segundo a política dele.</li>
+      <li><b>Google Maps</b>: o mapa é carregado quando você chega na parte de contato do site. A partir daí o Google pode usar cookies, segundo a política dele.</li>
     </ul>
     <p>Este site não usa cookies próprios, nem ferramentas de publicidade ou rastreamento. As fontes são servidas pelo próprio site. O que fica guardado no seu aparelho está explicado no item 2.</p>
 
@@ -2783,12 +2791,15 @@ if(location.hash==='#privacidade')openPol();
 addEventListener('hashchange',()=>{if(location.hash==='#privacidade')openPol()});
 
 /* Mapa */
-$('loadMap').addEventListener('click',()=>{
+const showMap=()=>{if(!$('mapGate'))return;
   const f=document.createElement('iframe');
   f.title=t('mapTitle');f.loading='lazy';f.referrerPolicy='no-referrer-when-downgrade';
   f.src='https://www.google.com/maps?q=Rua+Ant%C3%B4nio+Dias,+27,+Barreirinhas,+MA&output=embed';
   $('mapGate').replaceWith(f);
-});
+};
+$('loadMap').addEventListener('click',showMap);
+/* v74: o mapa aparece sozinho quando a pessoa chega perto dele */
+if('IntersectionObserver' in window){const mo=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){mo.disconnect();showMap()}},{rootMargin:'600px 0px'});mo.observe($('mapGate'))}else showMap();
 
 /* ===== Monte sua viagem ===== */
 const form=$('trip'),inD=$('in'),outD=$('out'),nome=$('nome'),aceite=$('aceite');
@@ -3470,6 +3481,16 @@ idle(()=>{
   $$('#tabs .tab').forEach(b=>b.addEventListener('click',()=>{setTimeout(()=>{grid.scrollTo({left:0});upd()},40)}));upd();
   // celular: a rolagem vertical da página passeia pelos cards (e o deslize lateral acompanha)
   if(window.__coarse){const h=document.querySelector('.tn-h'),L=(document.documentElement.lang||'pt').slice(0,2);if(h)h.textContent={en:'Swipe',es:'Desliza'}[L]||'Arraste'}
+  if(window.__coarse){const nav=document.querySelector('.tour-nav'),g=document.getElementById('tours'),L=(document.documentElement.lang||'pt').slice(0,2);
+    if(nav&&g){nav.removeAttribute('aria-hidden');const lab={pt:['Passeio anterior','Próximo passeio'],en:['Previous tour','Next tour'],es:['Paseo anterior','Siguiente paseo']}[L]||['Passeio anterior','Próximo passeio'];
+      const box=document.createElement('span');box.className='tn-arr';
+      box.innerHTML=`<button type="button" data-d="-1" aria-label="${lab[0]}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button><button type="button" data-d="1" aria-label="${lab[1]}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>`;
+      nav.appendChild(box);
+      const step=()=>{const c=[...g.children].find(x=>x.offsetWidth);return c?c.offsetWidth+parseFloat(getComputedStyle(g).columnGap||getComputedStyle(g).gap||0):g.clientWidth*.85};
+      const upd=()=>{const [p,n]=box.children;p.disabled=g.scrollLeft<8;n.disabled=g.scrollLeft>g.scrollWidth-g.clientWidth-8};
+      box.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;g.scrollBy({left:+b.dataset.d*step(),behavior:RM?'auto':'smooth'})});
+      g.addEventListener('scroll',upd,{passive:true});upd();
+      if(!RM&&'IntersectionObserver' in window){const hi=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting&&e.intersectionRatio>.5)){hi.disconnect();setTimeout(()=>{if(g.scrollLeft<8){g.classList.add('tn-nudge');setTimeout(()=>g.classList.remove('tn-nudge'),1300)}},500)}},{threshold:[0,.5,.8]});hi.observe(g)}}}
   if(!RM&&!window.__coarse){const nav0=document.querySelector('.tour-nav'),pin=document.createElement('div'),stk=document.createElement('div');
     pin.id='tPin';stk.className='tp-stick';grid.parentNode.insertBefore(pin,nav0||grid);pin.appendChild(stk);if(nav0)stk.appendChild(nav0);stk.appendChild(grid);
     const mob=()=>innerWidth<=760;let extra=0,prog=false,usr=0;
@@ -3687,6 +3708,7 @@ idle(()=>{
 (()=>{
   const mqs=[...document.querySelectorAll('.mq')];if(!mqs.length)return;
   if(RM)return;
+  if(window.__coarse&&Element.prototype.animate){mqs.forEach(m=>{const t=m.firstElementChild;const go=()=>{const w=t.scrollWidth/3;if(!w)return;t.getAnimations().forEach(x=>x.cancel());t.animate([{transform:'translate3d(0,0,0)'},{transform:`translate3d(${-w}px,0,0)`}],{duration:w/30*1000,iterations:Infinity})};go();addEventListener('resize',go)});return}
   let lastY=scrollY,vel=0,x=0,on=new Set(),raf=0;const W=new Map();
   const meas=()=>mqs.forEach(m=>W.set(m,m.firstElementChild.scrollWidth/3));meas();addEventListener('resize',meas);
   const loop=()=>{raf=0;if(!on.size)return;const y=scrollY,dy=y-lastY;lastY=y;vel+=(dy-vel)*.12;x-=.5+Math.abs(vel)*.35*(dy>=0?1:-1);
