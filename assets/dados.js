@@ -36,7 +36,7 @@ window.CATALOGO = [
   { id:'bonita', cat:'passeios', chave:'Lagoa Bonita', foto:'lagoa-bonita.jpg',
     nome:{pt:'Lagoa Bonita',en:'Lagoa Bonita',es:'Lagoa Bonita'},
     desc:{pt:'O pôr do sol mais lindo dos Lençóis Maranhenses.',en:'The most beautiful sunset in Lençóis Maranhenses.',es:'El atardecer más lindo de los Lençóis Maranhenses.'} },
-  { id:'cardosa', cat:'passeios', chave:'Cardosa Boia Cross', foto:'cardosa.jpg',
+  { id:'cardosa', cat:'passeios', chave:'Cardosa Boia Cross', foto:'cardosa-boia.jpg',
     nome:{pt:'Cardosa Boia Cross',en:'Cardosa River Tubing',es:'Boya en el Río Cardosa'},
     desc:{pt:'Aventura e diversão descendo o Rio Cardosa de boia.',en:'Fun and adventure floating down the Cardosa River on a tube.',es:'Aventura y diversión bajando el río Cardosa en boya.'} },
   { id:'atins', cat:'passeios', chave:'Atins', foto:'atins-lagoa.jpg',
