@@ -2099,12 +2099,6 @@ img[src*="atins-lagoa"]{object-position:50% 45%}
 img[src*="santo-amaro-lagoa"]{object-position:50% 58%}
 img[src*="cardosa-boia"]{object-position:50% 40%}
 .f-seo{margin:28px 0 6px;padding-top:22px;border-top:1px solid rgba(255,255,255,.12)}.f-seo h3{margin:0 0 12px}.f-seo ul{display:flex!important;flex-wrap:wrap;gap:8px 18px!important}.f-seo a{display:inline-block;padding:4px 0}
-/* v77: no celular os passeios ficam um embaixo do outro (só rolar para baixo) */
-@media(max-width:760px){
-#tours.tour-grid{display:flex!important;flex-direction:column!important;overflow:visible!important;scroll-snap-type:none!important;margin:0!important;padding:0!important;gap:22px!important}
-#tours.tour-grid>.tour{flex:none!important;width:100%!important}
-.tour-nav{display:none!important}
-}
 /* v78: topo em telas de 320 px e com o celular deitado */
 @media(max-width:340px){.hero-ctas{flex-direction:column!important;gap:8px!important;align-items:stretch!important}.hero-ctas .btn{flex:none!important;width:100%!important}}
 @media(max-height:500px) and (orientation:landscape){.hname{display:none!important}}
@@ -2112,6 +2106,16 @@ img[src*="cardosa-boia"]{object-position:50% 40%}
 @media(max-width:760px){.hero .hero-eyebrow{display:none!important}}
 /* v81: no celular o LENÇÓIS fica meio escondido atrás das dunas */
 @media(max-width:760px){.hero .hname:not(.front) span{transform:translateY(1.35em)!important;opacity:1!important;transition:transform 3.2s cubic-bezier(.22,1,.36,1) .2s!important}.hero.go .hname.ok:not(.front) span{transform:translateY(0)!important}.hero .hname.front{display:none!important}}
+/* v83: passeios de lado no celular, com sinais claros de que dá para deslizar */
+@media(max-width:760px){
+#tours.tour-grid{scroll-snap-type:x mandatory!important;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+#tours.tour-grid>.tour{scroll-snap-align:center;scroll-snap-stop:always}
+.tn-hint{position:absolute;z-index:6;right:12px;top:34%;display:inline-flex;align-items:center;gap:6px;padding:9px 12px 9px 14px;border-radius:999px;background:rgba(255,255,255,.95);color:var(--navy);font:700 .82rem/1 'DM Sans',system-ui,sans-serif;box-shadow:0 10px 24px -10px rgba(0,0,0,.55);pointer-events:none;transition:opacity .4s,transform .4s}
+.tn-hint i{display:inline-flex;font-style:normal;animation:tnArr 1.1s ease-in-out infinite}
+@keyframes tnArr{0%,100%{transform:translateX(0)}50%{transform:translateX(5px)}}
+#tours.tn-moved .tn-hint{opacity:0;transform:translateX(10px)}
+.tn-h{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+}
 /* v64: desempenho no celular — menos camadas fixas e nada animando fora da tela */
 [data-scrub] .sc,.rx-pt,.sn-ph,.sn-info,.gal .ph,.rx-photo img,.rm-glow{will-change:auto!important}
 .anim-off,.anim-off::before,.anim-off::after,.anim-off *,.anim-off *::before,.anim-off *::after{animation-play-state:paused!important}
@@ -3568,8 +3572,8 @@ idle(()=>{
   grid.addEventListener('scroll',upd,{passive:true});
   $$('#tabs .tab').forEach(b=>b.addEventListener('click',()=>{setTimeout(()=>{grid.scrollTo({left:0});upd()},40)}));upd();
   // celular: a rolagem vertical da página passeia pelos cards (e o deslize lateral acompanha)
-  if(window.__coarse){const h=document.querySelector('.tn-h'),L=(document.documentElement.lang||'pt').slice(0,2);if(h)h.textContent={en:'Swipe',es:'Desliza'}[L]||'Arraste'}
-  if(false){const nav=document.querySelector('.tour-nav'),g=document.getElementById('tours'),L=(document.documentElement.lang||'pt').slice(0,2);
+  if(matchMedia('(max-width:760px)').matches){const h=document.querySelector('.tn-h'),L=(document.documentElement.lang||'pt').slice(0,2);if(h)h.innerHTML=({en:'Swipe',es:'Desliza'}[L]||(innerWidth<=360?'Deslize':'Deslize para o lado'))+' <span aria-hidden="true">→</span>'}
+  if(matchMedia('(max-width:760px)').matches){const nav=document.querySelector('.tour-nav'),g=document.getElementById('tours'),L=(document.documentElement.lang||'pt').slice(0,2);
     if(nav&&g){nav.removeAttribute('aria-hidden');const lab={pt:['Passeio anterior','Próximo passeio'],en:['Previous tour','Next tour'],es:['Paseo anterior','Siguiente paseo']}[L]||['Passeio anterior','Próximo passeio'];
       const box=document.createElement('span');box.className='tn-arr';
       box.innerHTML=`<button type="button" data-d="-1" aria-label="${lab[0]}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button><button type="button" data-d="1" aria-label="${lab[1]}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>`;
@@ -3577,7 +3581,8 @@ idle(()=>{
       const step=()=>{const c=[...g.children].find(x=>x.offsetWidth);return c?c.offsetWidth+parseFloat(getComputedStyle(g).columnGap||getComputedStyle(g).gap||0):g.clientWidth*.85};
       const upd=()=>{const [p,n]=box.children;p.disabled=g.scrollLeft<8;n.disabled=g.scrollLeft>g.scrollWidth-g.clientWidth-8};
       box.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;g.scrollBy({left:+b.dataset.d*step(),behavior:RM?'auto':'smooth'})});
-      g.addEventListener('scroll',upd,{passive:true});upd();
+      g.addEventListener('scroll',()=>{upd();if(g.scrollLeft>24)g.classList.add('tn-moved')},{passive:true});upd();
+      {const first=[...g.children].find(x=>x.classList.contains('tour')),ph=first&&first.querySelector('.ph');if(ph){const h=document.createElement('span');h.className='tn-hint';h.setAttribute('aria-hidden','true');h.innerHTML=({en:'Swipe',es:'Desliza'}[L]||'Deslize')+' <i><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></i>';ph.appendChild(h)}}
       if(!RM&&'IntersectionObserver' in window){const hi=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting&&e.intersectionRatio>.5)){hi.disconnect();setTimeout(()=>{if(g.scrollLeft<8){g.classList.add('tn-nudge');setTimeout(()=>g.classList.remove('tn-nudge'),1300)}},500)}},{threshold:[0,.5,.8]});hi.observe(g)}}}
   if(!RM&&!window.__coarse&&!matchMedia('(max-width:760px)').matches){const nav0=document.querySelector('.tour-nav'),pin=document.createElement('div'),stk=document.createElement('div');
     pin.id='tPin';stk.className='tp-stick';grid.parentNode.insertBefore(pin,nav0||grid);pin.appendChild(stk);if(nav0)stk.appendChild(nav0);stk.appendChild(grid);
