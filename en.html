@@ -2078,8 +2078,6 @@ html .ring-card.front{box-shadow:0 30px 44px -26px rgba(10,39,65,.65),0 0 0 2px 
 .ring-sec.ring-touch .ring-steps{display:none!important}
 }
 @media(max-width:760px) and (hover:none),(max-width:760px) and (pointer:coarse){
-#tours.tour-grid{scroll-snap-type:x mandatory!important;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
-#tours.tour-grid>.tour{scroll-snap-align:center;scroll-snap-stop:always}
 }
 /* v72: no toque a abertura toca sozinha (sem prender a rolagem) */
 .rv.rv-auto{height:auto!important}
@@ -2101,6 +2099,12 @@ img[src*="atins-lagoa"]{object-position:50% 45%}
 img[src*="santo-amaro-lagoa"]{object-position:50% 58%}
 img[src*="cardosa-boia"]{object-position:50% 40%}
 .f-seo{margin:28px 0 6px;padding-top:22px;border-top:1px solid rgba(255,255,255,.12)}.f-seo h3{margin:0 0 12px}.f-seo ul{display:flex!important;flex-wrap:wrap;gap:8px 18px!important}.f-seo a{display:inline-block;padding:4px 0}
+/* v77: no celular os passeios ficam um embaixo do outro (só rolar para baixo) */
+@media(max-width:760px){
+#tours.tour-grid{display:flex!important;flex-direction:column!important;overflow:visible!important;scroll-snap-type:none!important;margin:0!important;padding:0!important;gap:22px!important}
+#tours.tour-grid>.tour{flex:none!important;width:100%!important}
+.tour-nav{display:none!important}
+}
 /* v64: desempenho no celular — menos camadas fixas e nada animando fora da tela */
 [data-scrub] .sc,.rx-pt,.sn-ph,.sn-info,.gal .ph,.rx-photo img,.rm-glow{will-change:auto!important}
 .anim-off,.anim-off::before,.anim-off::after,.anim-off *,.anim-off *::before,.anim-off *::after{animation-play-state:paused!important}
@@ -3223,7 +3227,7 @@ $('pack').innerHTML=C.pack.map(x=>`<li>${escH(x)}</li>`).join('');
     fgEl.querySelectorAll('img').forEach(i=>{i.removeAttribute('fetchpriority');i.alt=''});hn.after(fgEl);fgI=[...fgEl.querySelectorAll('img')];hnF=hn.cloneNode(true);hnF.removeAttribute('id');hnF.classList.add('front');hnF.querySelector('span').append(document.createElement('s'));fgEl.after(hnF);
     const go2=()=>document.fonts&&document.fonts.load?document.fonts.load("700 100px 'DM Sans'").then(place,place):place();go2();
     addEventListener('resize',()=>{fgI.forEach(i=>i._k=null);place()},{passive:true});
-    if(!RM){const rvE=document.querySelector('.rv')||sl;let tk=0;const par=()=>{tk=0;const r=rvE.getBoundingClientRect(),past=Math.max(0,innerHeight-r.bottom);if(past>innerHeight*1.2)return;{const t='0 '+(past*.28).toFixed(1)+'px';hn.style.translate=t;if(hnF)hnF.style.translate=t}};
+    if(!RM&&!window.__coarse){const rvE=document.querySelector('.rv')||sl;let tk=0;const par=()=>{tk=0;const r=rvE.getBoundingClientRect(),past=Math.max(0,innerHeight-r.bottom);if(past>innerHeight*1.2)return;{const t='0 '+(past*.28).toFixed(1)+'px';hn.style.translate=t;if(hnF)hnF.style.translate=t}};
       addEventListener('scroll',()=>{if(!tk)tk=requestAnimationFrame(par)},{passive:true})}}
   if(!RM&&matchMedia('(pointer:fine)').matches)$$('.hero .btn-sun').forEach(b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${((e.clientX-r.left-r.width/2)*.18).toFixed(1)}px,${((e.clientY-r.top-r.height/2)*.28-3).toFixed(1)}px)`});b.addEventListener('pointerleave',()=>{b.style.transform=''})});
   window.__heroSlide=n=>{cur=n;if(fgI.length){fgI.forEach(i=>i.classList.remove('on'));fgI[n]&&fgI[n].classList.add('on')}place()};
@@ -3432,7 +3436,7 @@ window.bumpSum=function bumpSum(s,tot){
       fr.mask.push({offset:off,transform:v.mask,opacity:v.maskO});fr.dim.push({offset:off,opacity:v.dim});fr.slides.push({offset:off,transform:v.slides});
       fr.shade.push({offset:off,opacity:v.shade});fr.read.push({offset:off,opacity:v.read});fr.top.push({offset:off,opacity:v.top});fr.hc.push({offset:off,opacity:v.hc,transform:v.hcT})}
     const opt={duration:D,fill:'forwards',easing:'linear'},an=(el,f)=>el&&el.animate(f,opt);
-    lines.forEach((l,k)=>an(l,fr.lines[k]));ALL.forEach((el,k)=>an(el,fr.ALL[k]));an(mask,fr.mask);an(dim,fr.dim);an(slides,fr.slides);an(shadeEl,fr.shade);an(read,fr.read);an(top_,fr.top);an(hint,fr.top);an(hc,fr.hc);
+    lines.forEach((l,k)=>an(l,fr.lines[k]));ALL.forEach((el,k)=>an(el,fr.ALL[k]));an(mask,fr.mask);an(dim,fr.dim);an(slides,fr.slides);an(document.getElementById('slidesFg'),fr.slides);document.querySelectorAll('.hname').forEach(h=>an(h,fr.slides));an(shadeEl,fr.shade);an(read,fr.read);an(top_,fr.top);an(hint,fr.top);an(hc,fr.hc);
     setTimeout(()=>state(.56),D*.55/END);setTimeout(()=>{state(1)},D*.73/END);setTimeout(()=>{window.__rvP=1;mask.style.visibility='hidden'},D+50)};
   const paint=()=>{rq=false;if(AUTO)return;
     const r=rv.getBoundingClientRect(),dist=r.height-innerHeight,p=cl(-r.top/dist);
@@ -3558,7 +3562,7 @@ idle(()=>{
   $$('#tabs .tab').forEach(b=>b.addEventListener('click',()=>{setTimeout(()=>{grid.scrollTo({left:0});upd()},40)}));upd();
   // celular: a rolagem vertical da página passeia pelos cards (e o deslize lateral acompanha)
   if(window.__coarse){const h=document.querySelector('.tn-h'),L=(document.documentElement.lang||'pt').slice(0,2);if(h)h.textContent={en:'Swipe',es:'Desliza'}[L]||'Arraste'}
-  if(window.__coarse){const nav=document.querySelector('.tour-nav'),g=document.getElementById('tours'),L=(document.documentElement.lang||'pt').slice(0,2);
+  if(false){const nav=document.querySelector('.tour-nav'),g=document.getElementById('tours'),L=(document.documentElement.lang||'pt').slice(0,2);
     if(nav&&g){nav.removeAttribute('aria-hidden');const lab={pt:['Passeio anterior','Próximo passeio'],en:['Previous tour','Next tour'],es:['Paseo anterior','Siguiente paseo']}[L]||['Passeio anterior','Próximo passeio'];
       const box=document.createElement('span');box.className='tn-arr';
       box.innerHTML=`<button type="button" data-d="-1" aria-label="${lab[0]}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button><button type="button" data-d="1" aria-label="${lab[1]}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>`;
@@ -3568,7 +3572,7 @@ idle(()=>{
       box.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;g.scrollBy({left:+b.dataset.d*step(),behavior:RM?'auto':'smooth'})});
       g.addEventListener('scroll',upd,{passive:true});upd();
       if(!RM&&'IntersectionObserver' in window){const hi=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting&&e.intersectionRatio>.5)){hi.disconnect();setTimeout(()=>{if(g.scrollLeft<8){g.classList.add('tn-nudge');setTimeout(()=>g.classList.remove('tn-nudge'),1300)}},500)}},{threshold:[0,.5,.8]});hi.observe(g)}}}
-  if(!RM&&!window.__coarse){const nav0=document.querySelector('.tour-nav'),pin=document.createElement('div'),stk=document.createElement('div');
+  if(!RM&&!window.__coarse&&!matchMedia('(max-width:760px)').matches){const nav0=document.querySelector('.tour-nav'),pin=document.createElement('div'),stk=document.createElement('div');
     pin.id='tPin';stk.className='tp-stick';grid.parentNode.insertBefore(pin,nav0||grid);pin.appendChild(stk);if(nav0)stk.appendChild(nav0);stk.appendChild(grid);
     const mob=()=>innerWidth<=760;let extra=0,prog=false,usr=0;
     const size=()=>{if(!mob()){pin.style.height='';stk.style.top='';return}
