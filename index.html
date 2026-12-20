@@ -2108,12 +2108,8 @@ img[src*="cardosa-boia"]{object-position:50% 40%}
 /* v78: topo em telas de 320 px e com o celular deitado */
 @media(max-width:340px){.hero-ctas{flex-direction:column!important;gap:8px!important;align-items:stretch!important}.hero-ctas .btn{flex:none!important;width:100%!important}}
 @media(max-height:500px) and (orientation:landscape){.hname{display:none!important}}
-/* v79: no celular o LENÇÓIS aparece e depois afunda atrás das dunas, liberando a leitura */
-@media(max-width:760px){
-.hero.hn-sunk .hname:not(.front) span{transform:translateY(1.25em)!important;transition:transform 1.3s cubic-bezier(.55,0,.3,1)!important}
-.hero .hname.front{transition:opacity .6s ease}
-.hero.hn-sunk .hname.front{opacity:0}
-}
+/* v80: no celular sem a linha amarela do topo */
+@media(max-width:760px){.hero .hero-eyebrow{display:none!important}}
 /* v64: desempenho no celular — menos camadas fixas e nada animando fora da tela */
 [data-scrub] .sc,.rx-pt,.sn-ph,.sn-info,.gal .ph,.rx-photo img,.rm-glow{will-change:auto!important}
 .anim-off,.anim-off::before,.anim-off::after,.anim-off *,.anim-off *::before,.anim-off *::after{animation-play-state:paused!important}
@@ -3458,7 +3454,7 @@ window.bumpSum=function bumpSum(s,tot){
     o.shade=((innerWidth<=760?.3:.55)*io(seg(p,.58,.8))).toFixed(3);o.read=io(seg(p,.6,.8)).toFixed(3);o.top=(1-seg(p,0,.1)).toFixed(3);
     const hk=eo(seg(p,.66,.84));o.hc=hk.toFixed(3);o.hcT=`translateY(${((1-hk)*40).toFixed(1)}px)`;return o};
   const state=p=>{const done=p>.72;stage.classList.toggle('done',done);
-    if(done&&!goOn){goOn=true;hero.classList.add('go');if(matchMedia('(max-width:760px)').matches&&!RM)setTimeout(()=>hero.classList.add('hn-sunk'),500)}else if(p<.6&&goOn){goOn=false;hero.classList.remove('go')}
+    if(done&&!goOn){goOn=true;hero.classList.add('go')}else if(p<.6&&goOn){goOn=false;hero.classList.remove('go')}
     const light=p<.55;if(root.classList.contains('rv-light')!==light){root.classList.toggle('rv-light',light);onScroll()}};
   let played=false;
   const play=()=>{if(played)return;played=true;window.__rvP=0;state(0);
@@ -3490,7 +3486,7 @@ window.bumpSum=function bumpSum(s,tot){
     // 4) o hero comercial entra
     const hk=eo(seg(p,.66,.84));hc.style.opacity=hk.toFixed(3);hc.style.transform=RM?'none':`translateY(${((1-hk)*40).toFixed(1)}px)`;
     const done=p>.72;stage.classList.toggle('done',done);
-    if(done&&!goOn){goOn=true;hero.classList.add('go');if(matchMedia('(max-width:760px)').matches&&!RM)setTimeout(()=>hero.classList.add('hn-sunk'),500)}else if(p<.6&&goOn){goOn=false;hero.classList.remove('go')}
+    if(done&&!goOn){goOn=true;hero.classList.add('go')}else if(p<.6&&goOn){goOn=false;hero.classList.remove('go')}
     const light=p<.55;if(root.classList.contains('rv-light')!==light){root.classList.toggle('rv-light',light);onScroll()}
   };
   const req=()=>{if(!rq){rq=true;requestAnimationFrame(paint)}};
