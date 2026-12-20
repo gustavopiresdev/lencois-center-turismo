@@ -2105,6 +2105,9 @@ img[src*="cardosa-boia"]{object-position:50% 40%}
 #tours.tour-grid>.tour{flex:none!important;width:100%!important}
 .tour-nav{display:none!important}
 }
+/* v78: topo em telas de 320 px e com o celular deitado */
+@media(max-width:340px){.hero-ctas{flex-direction:column!important;gap:8px!important;align-items:stretch!important}.hero-ctas .btn{flex:none!important;width:100%!important}}
+@media(max-height:500px) and (orientation:landscape){.hname{display:none!important}}
 /* v64: desempenho no celular — menos camadas fixas e nada animando fora da tela */
 [data-scrub] .sc,.rx-pt,.sn-ph,.sn-info,.gal .ph,.rx-photo img,.rm-glow{will-change:auto!important}
 .anim-off,.anim-off::before,.anim-off::after,.anim-off *,.anim-off *::before,.anim-off *::after{animation-play-state:paused!important}
