@@ -2110,7 +2110,7 @@ img[src*="cardosa-boia"]{object-position:50% 40%}
 @media(max-height:500px) and (orientation:landscape){.hname{display:none!important}}
 /* v79: no celular o LENÇÓIS aparece e depois afunda atrás das dunas, liberando a leitura */
 @media(max-width:760px){
-.hero.hn-sunk .hname:not(.front) span{transform:translateY(1.25em)!important;transition:transform 2s cubic-bezier(.65,0,.35,1)!important}
+.hero.hn-sunk .hname:not(.front) span{transform:translateY(1.25em)!important;transition:transform 1.3s cubic-bezier(.55,0,.3,1)!important}
 .hero .hname.front{transition:opacity .6s ease}
 .hero.hn-sunk .hname.front{opacity:0}
 }
@@ -3435,11 +3435,11 @@ window.bumpSum=function bumpSum(s,tot){
     o.shade=((innerWidth<=760?.3:.55)*io(seg(p,.58,.8))).toFixed(3);o.read=io(seg(p,.6,.8)).toFixed(3);o.top=(1-seg(p,0,.1)).toFixed(3);
     const hk=eo(seg(p,.66,.84));o.hc=hk.toFixed(3);o.hcT=`translateY(${((1-hk)*40).toFixed(1)}px)`;return o};
   const state=p=>{const done=p>.72;stage.classList.toggle('done',done);
-    if(done&&!goOn){goOn=true;hero.classList.add('go');if(matchMedia('(max-width:760px)').matches&&!RM)setTimeout(()=>hero.classList.add('hn-sunk'),2600)}else if(p<.6&&goOn){goOn=false;hero.classList.remove('go')}
+    if(done&&!goOn){goOn=true;hero.classList.add('go');if(matchMedia('(max-width:760px)').matches&&!RM)setTimeout(()=>hero.classList.add('hn-sunk'),500)}else if(p<.6&&goOn){goOn=false;hero.classList.remove('go')}
     const light=p<.55;if(root.classList.contains('rv-light')!==light){root.classList.toggle('rv-light',light);onScroll()}};
   let played=false;
   const play=()=>{if(played)return;played=true;window.__rvP=0;state(0);
-    const END=.86,N=44,D=3400,fr={lines:lines.map(()=>[]),ALL:ALL.map(()=>[]),mask:[],dim:[],slides:[],shade:[],read:[],top:[],hc:[]};
+    const END=.86,N=44,D=2400,fr={lines:lines.map(()=>[]),ALL:ALL.map(()=>[]),mask:[],dim:[],slides:[],shade:[],read:[],top:[],hc:[]};
     for(let s=0;s<=N;s++){const p=END*s/N,v=vals(p),off=s/N;
       v.lines.forEach((t,k)=>fr.lines[k].push({offset:off,transform:t}));v.ALL.forEach((t,k)=>fr.ALL[k].push({offset:off,transform:t}));
       fr.mask.push({offset:off,transform:v.mask,opacity:v.maskO});fr.dim.push({offset:off,opacity:v.dim});fr.slides.push({offset:off,transform:v.slides});
@@ -3467,13 +3467,13 @@ window.bumpSum=function bumpSum(s,tot){
     // 4) o hero comercial entra
     const hk=eo(seg(p,.66,.84));hc.style.opacity=hk.toFixed(3);hc.style.transform=RM?'none':`translateY(${((1-hk)*40).toFixed(1)}px)`;
     const done=p>.72;stage.classList.toggle('done',done);
-    if(done&&!goOn){goOn=true;hero.classList.add('go');if(matchMedia('(max-width:760px)').matches&&!RM)setTimeout(()=>hero.classList.add('hn-sunk'),2600)}else if(p<.6&&goOn){goOn=false;hero.classList.remove('go')}
+    if(done&&!goOn){goOn=true;hero.classList.add('go');if(matchMedia('(max-width:760px)').matches&&!RM)setTimeout(()=>hero.classList.add('hn-sunk'),500)}else if(p<.6&&goOn){goOn=false;hero.classList.remove('go')}
     const light=p<.55;if(root.classList.contains('rv-light')!==light){root.classList.toggle('rv-light',light);onScroll()}
   };
   const req=()=>{if(!rq){rq=true;requestAnimationFrame(paint)}};
   addEventListener('scroll',req,{passive:true});
   let lw=innerWidth;addEventListener('resize',()=>{if(innerWidth===lw)return;lw=innerWidth;fit();last=-1;req()});addEventListener('orientationchange',()=>setTimeout(()=>{fit();last=-1;req()},250));
-  (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(()=>{fit();name.classList.add('fit');last=-1;paint();if(AUTO)setTimeout(play,700)});
+  (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(()=>{fit();name.classList.add('fit');last=-1;paint();if(AUTO)setTimeout(play,250)});
   setTimeout(()=>{if(!name.classList.contains('fit')){fit();name.classList.add('fit')}if(AUTO)play()},2500);
   if(AUTO){const v=vals(0);mask.style.transform=v.mask;slides.style.transform=v.slides;dim.style.opacity=v.dim;hc.style.opacity=0;shadeEl.style.opacity=0;read.style.opacity=0;state(0);
     addEventListener('scroll',()=>{if(!played&&scrollY>20)play()},{passive:true})}
