@@ -67,4 +67,25 @@ footer{background:var(--navy);color:#dbe6ef;padding:28px clamp(16px,4vw,40px);fo
 <footer><p><b>Lençóis Center Turismo</b> · Rua Antônio Dias · Centro · Barreirinhas - MA<br>WhatsApp <a href="https://wa.me/5598984754221">(98) 98475-4221</a> · (98) 98441-2330 · <a href="https://www.instagram.com/_pousadacenter/">@_pousadacenter</a></p>
 <p><a href="/">Página inicial</a> · <a href="/#passeios">Passeios</a> · <a href="/#hospedagem">Hospedagem</a> · <a href="/#transfer">Transfer</a></p></footer>
 <a class="wa-fab" href="https://wa.me/5598984754221?text=Ol%C3%A1%21%20Quero%20reservar%20o%20passeio%20Lagoa%20Azul%20%28R%24%20130%20por%20pessoa%29." target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg width="26" height="26" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8 0-1.4.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 .9c.3.2.5.2.6.4.1.1.1.7-.1 1.3Z"/></svg></a>
+<script>/* cookies + Google Analytics (só com permissão) */
+(function(){var ID='G-6E73X0HC1D',K='lc-cookies',L=(document.documentElement.lang||'pt').slice(0,2);
+var T={pt:['Usamos o Google Analytics para contar visitas ao site. Você permite?','Aceitar','Recusar'],
+en:['We use Google Analytics to count visits to this website. Do you allow it?','Accept','Decline'],
+es:['Usamos Google Analytics para contar las visitas al sitio. ¿Lo permites?','Aceptar','Rechazar']}[L]||null;
+if(!T)T=['Usamos o Google Analytics para contar visitas ao site. Você permite?','Aceitar','Recusar'];
+function get(){try{return localStorage.getItem(K)}catch(e){return null}}
+function set(v){try{localStorage.setItem(K,v)}catch(e){}}
+var on=false;
+function load(){if(on)return;on=true;window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};
+gtag('js',new Date());gtag('config',ID);var s=document.createElement('script');s.async=true;
+s.src='https://www.googletagmanager.com/gtag/js?id='+ID;document.head.appendChild(s)}
+function bar(){if(document.getElementById('ckBar'))return;var d=document.createElement('div');d.id='ckBar';d.setAttribute('role','dialog');d.setAttribute('aria-live','polite');
+d.innerHTML='<p>'+T[0]+'</p><div><button type="button" data-ck="n">'+T[2]+'</button><button type="button" data-ck="y">'+T[1]+'</button></div>';
+var st=document.createElement('style');st.textContent='#ckBar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:2147483000;max-width:520px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:14px 16px;border-radius:16px;background:#0b2033;color:#fff;font:500 14px/1.45 "DM Sans",system-ui,sans-serif;box-shadow:0 14px 40px -10px rgba(0,0,0,.5)}#ckBar p{flex:1 1 220px;margin:0}#ckBar div{display:flex;gap:8px;margin-left:auto}#ckBar button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;font:700 14px "DM Sans",system-ui,sans-serif;cursor:pointer}#ckBar button[data-ck=y]{background:#F59E0B;border-color:#F59E0B;color:#0b2033}#ckBar button:focus-visible{outline:2px solid #fff;outline-offset:2px}';
+d.appendChild(st);document.body.appendChild(d);d.addEventListener('click',function(e){var b=e.target.closest('[data-ck]');if(!b)return;set(b.dataset.ck);d.remove();if(b.dataset.ck==='y')load()})}
+var v=get();if(v==='y')load();else if(v!=='n'){if(document.body)bar();else document.addEventListener('DOMContentLoaded',bar)}
+document.addEventListener('click',function(e){
+var c=e.target.closest('.js-ck');if(c){e.preventDefault();try{localStorage.removeItem(K)}catch(x){}bar();return}
+var a=e.target.closest('a[href*="wa.me"]');if(a&&window.gtag)gtag('event','generate_lead',{method:'whatsapp',link_url:a.href.split('?')[0],page_path:location.pathname})},true);
+})();</script>
 </body></html>

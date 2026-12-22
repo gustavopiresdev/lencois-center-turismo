@@ -2772,7 +2772,7 @@ body.lock .nav:is(.scrolled,:not(.scrolled)) .lang-m a[aria-current="true"]{back
       <li><b>Open-Meteo</b>: para mostrar o clima de agora em Barreirinhas, o site consulta esse serviço gratuito de previsão do tempo, que recebe dados técnicos como o seu endereço IP. Nenhum dado seu é enviado.</li>
       <li><b>Google Maps</b>: o mapa é carregado quando você chega na parte de contato do site. A partir daí o Google pode usar cookies, segundo a política dele.</li>
     </ul>
-    <p>Este site não usa cookies próprios, nem ferramentas de publicidade ou rastreamento. As fontes são servidas pelo próprio site. O que fica guardado no seu aparelho está explicado no item 2.</p>
+    <p>Se você permitir no aviso de cookies, o site usa o <b>Google Analytics</b> para contar visitas e cliques no WhatsApp, sem identificar você. Para isso o Google pode usar cookies, segundo a política dele. Se você recusar, nada disso é carregado. O site não usa ferramentas de publicidade. As fontes são servidas pelo próprio site. O que fica guardado no seu aparelho está explicado no item 2. <button type="button" class="link js-ck">Mudar minha escolha sobre cookies</button></p>
 
     <h3>7. Por quanto tempo guardamos</h3>
     <p>Mantemos os dados pelo tempo necessário para atender seu pedido e prestar o serviço, e pelo prazo que a lei exigir. Depois disso, eles são apagados.</p>
@@ -4032,5 +4032,26 @@ if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('
 };
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',__run);else __run();
 </script>
+<script>/* cookies + Google Analytics (só com permissão) */
+(function(){var ID='G-6E73X0HC1D',K='lc-cookies',L=(document.documentElement.lang||'pt').slice(0,2);
+var T={pt:['Usamos o Google Analytics para contar visitas ao site. Você permite?','Aceitar','Recusar'],
+en:['We use Google Analytics to count visits to this website. Do you allow it?','Accept','Decline'],
+es:['Usamos Google Analytics para contar las visitas al sitio. ¿Lo permites?','Aceptar','Rechazar']}[L]||null;
+if(!T)T=['Usamos o Google Analytics para contar visitas ao site. Você permite?','Aceitar','Recusar'];
+function get(){try{return localStorage.getItem(K)}catch(e){return null}}
+function set(v){try{localStorage.setItem(K,v)}catch(e){}}
+var on=false;
+function load(){if(on)return;on=true;window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};
+gtag('js',new Date());gtag('config',ID);var s=document.createElement('script');s.async=true;
+s.src='https://www.googletagmanager.com/gtag/js?id='+ID;document.head.appendChild(s)}
+function bar(){if(document.getElementById('ckBar'))return;var d=document.createElement('div');d.id='ckBar';d.setAttribute('role','dialog');d.setAttribute('aria-live','polite');
+d.innerHTML='<p>'+T[0]+'</p><div><button type="button" data-ck="n">'+T[2]+'</button><button type="button" data-ck="y">'+T[1]+'</button></div>';
+var st=document.createElement('style');st.textContent='#ckBar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:2147483000;max-width:520px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:14px 16px;border-radius:16px;background:#0b2033;color:#fff;font:500 14px/1.45 "DM Sans",system-ui,sans-serif;box-shadow:0 14px 40px -10px rgba(0,0,0,.5)}#ckBar p{flex:1 1 220px;margin:0}#ckBar div{display:flex;gap:8px;margin-left:auto}#ckBar button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;font:700 14px "DM Sans",system-ui,sans-serif;cursor:pointer}#ckBar button[data-ck=y]{background:#F59E0B;border-color:#F59E0B;color:#0b2033}#ckBar button:focus-visible{outline:2px solid #fff;outline-offset:2px}';
+d.appendChild(st);document.body.appendChild(d);d.addEventListener('click',function(e){var b=e.target.closest('[data-ck]');if(!b)return;set(b.dataset.ck);d.remove();if(b.dataset.ck==='y')load()})}
+var v=get();if(v==='y')load();else if(v!=='n'){if(document.body)bar();else document.addEventListener('DOMContentLoaded',bar)}
+document.addEventListener('click',function(e){
+var c=e.target.closest('.js-ck');if(c){e.preventDefault();try{localStorage.removeItem(K)}catch(x){}bar();return}
+var a=e.target.closest('a[href*="wa.me"]');if(a&&window.gtag)gtag('event','generate_lead',{method:'whatsapp',link_url:a.href.split('?')[0],page_path:location.pathname})},true);
+})();</script>
 </body>
 </html>

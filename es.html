@@ -2754,7 +2754,7 @@ body.lock .nav:is(.scrolled,:not(.scrolled)) .lang-m a[aria-current="true"]{back
     <ul><li><b>Socios del servicio</b>: guías, conductores y operadores de paseos y traslados reciben solo lo necesario para atenderte (como nombre, cantidad de personas y horario).</li><li><b>WhatsApp (Meta)</b>: la conversación ocurre en la aplicación, que tiene su propia política de privacidad.</li><li><b>Autoridades</b>, cuando la ley lo exija.</li></ul>
     <h3>6. Servicios de terceros en el sitio</h3>
     <ul><li><b>Open-Meteo</b>: para mostrar el clima actual en Barreirinhas, el sitio consulta este servicio gratuito de pronóstico, que recibe datos técnicos como tu dirección IP. No se envía ningún dato tuyo.</li><li><b>Google Maps</b>: el mapa se carga cuando llegas a la parte de contacto del sitio. A partir de ahí, Google puede usar cookies según su política.</li></ul>
-    <p>Este sitio no usa cookies propias ni herramientas de publicidad o rastreo. Las fuentes las sirve el propio sitio. Lo que se guarda en tu dispositivo se explica en el punto 2.</p>
+    <p>Si lo permites en el aviso de cookies, el sitio usa <b>Google Analytics</b> para contar visitas y clics en WhatsApp, sin identificarte. Para ello Google puede usar cookies, según su propia política. Si lo rechazas, no se carga nada de eso. El sitio no usa herramientas de publicidad. Las fuentes las sirve el propio sitio. Lo que se guarda en tu dispositivo se explica en el punto 2. <button type="button" class="link js-ck">Cambiar mi elección de cookies</button></p>
     <h3>7. Cuánto tiempo los guardamos</h3>
     <p>Conservamos los datos el tiempo necesario para atender tu solicitud y prestar el servicio, y el plazo que exija la ley. Después, se eliminan.</p>
     <h3>8. Tus derechos</h3>
@@ -4009,5 +4009,26 @@ if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('
 };
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',__run);else __run();
 </script>
+<script>/* cookies + Google Analytics (só com permissão) */
+(function(){var ID='G-6E73X0HC1D',K='lc-cookies',L=(document.documentElement.lang||'pt').slice(0,2);
+var T={pt:['Usamos o Google Analytics para contar visitas ao site. Você permite?','Aceitar','Recusar'],
+en:['We use Google Analytics to count visits to this website. Do you allow it?','Accept','Decline'],
+es:['Usamos Google Analytics para contar las visitas al sitio. ¿Lo permites?','Aceptar','Rechazar']}[L]||null;
+if(!T)T=['Usamos o Google Analytics para contar visitas ao site. Você permite?','Aceitar','Recusar'];
+function get(){try{return localStorage.getItem(K)}catch(e){return null}}
+function set(v){try{localStorage.setItem(K,v)}catch(e){}}
+var on=false;
+function load(){if(on)return;on=true;window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};
+gtag('js',new Date());gtag('config',ID);var s=document.createElement('script');s.async=true;
+s.src='https://www.googletagmanager.com/gtag/js?id='+ID;document.head.appendChild(s)}
+function bar(){if(document.getElementById('ckBar'))return;var d=document.createElement('div');d.id='ckBar';d.setAttribute('role','dialog');d.setAttribute('aria-live','polite');
+d.innerHTML='<p>'+T[0]+'</p><div><button type="button" data-ck="n">'+T[2]+'</button><button type="button" data-ck="y">'+T[1]+'</button></div>';
+var st=document.createElement('style');st.textContent='#ckBar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:2147483000;max-width:520px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:14px 16px;border-radius:16px;background:#0b2033;color:#fff;font:500 14px/1.45 "DM Sans",system-ui,sans-serif;box-shadow:0 14px 40px -10px rgba(0,0,0,.5)}#ckBar p{flex:1 1 220px;margin:0}#ckBar div{display:flex;gap:8px;margin-left:auto}#ckBar button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;font:700 14px "DM Sans",system-ui,sans-serif;cursor:pointer}#ckBar button[data-ck=y]{background:#F59E0B;border-color:#F59E0B;color:#0b2033}#ckBar button:focus-visible{outline:2px solid #fff;outline-offset:2px}';
+d.appendChild(st);document.body.appendChild(d);d.addEventListener('click',function(e){var b=e.target.closest('[data-ck]');if(!b)return;set(b.dataset.ck);d.remove();if(b.dataset.ck==='y')load()})}
+var v=get();if(v==='y')load();else if(v!=='n'){if(document.body)bar();else document.addEventListener('DOMContentLoaded',bar)}
+document.addEventListener('click',function(e){
+var c=e.target.closest('.js-ck');if(c){e.preventDefault();try{localStorage.removeItem(K)}catch(x){}bar();return}
+var a=e.target.closest('a[href*="wa.me"]');if(a&&window.gtag)gtag('event','generate_lead',{method:'whatsapp',link_url:a.href.split('?')[0],page_path:location.pathname})},true);
+})();</script>
 </body>
 </html>
